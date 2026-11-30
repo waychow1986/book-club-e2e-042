@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 3,
+  "dependencies": [
+    {
+      "name": "db",
+      "kind": "postgresql",
+      "purpose": "保存每月书目、讨论场次、报名、到场与补记记录以及组织者登录会话；往期数据长期保留（规格 BR-8）。名额不超卖依赖事务与行锁（FR-015、BR-4），同一场同一手机号唯一依赖唯一约束（BR-3）。需要 PostgreSQL 14 或更高版本。",
+      "recommendation": {
+        "form": "container",
+        "reason": "项目没有系统现状，也没有记录客户对云资源或自有数据库的偏好；数据量很小（一个读书会每月一到两场），开源 PostgreSQL 由平台以容器运行最简单，开发、测试都能拿到真实实例。客户如已有 PostgreSQL，可改为客户提供，接入字段相同。"
+      },
+      "realInstance": { "dev": true, "test": true },
+      "access": {
+        "fields": [
+          { "name": "ADDRESS", "purpose": "PostgreSQL 服务地址", "target": true, "example": "<主机名>:<端口>" },
+          { "name": "DATABASE", "purpose": "应用使用的数据库名", "example": "<数据库名>" },
+          { "name": "USER", "purpose": "应用连接数据库的用户名，需有在该库中建表、增删改查的权限", "example": "<用户名>" },
+          { "name": "PASSWORD", "purpose": "该用户的口令", "secret": true },
+          { "name": "SSLMODE", "purpose": "连接是否使用 TLS：disable 或 require（客户提供的托管数据库通常为 require）", "example": "disable 或 require" }
+        ]
+      },
+      "probe": { "path": "deploy/probe/db-probe.sh" },
+      "container": {
+        "image": "postgres:16-alpine",
+        "ports": [ { "name": "pg", "port": 5432 } ],
+        "health": { "port": "pg" },
+        "env": {
+          "POSTGRES_USER": "bookclub",
+          "POSTGRES_DB": "bookclub",
+          "POSTGRES_PASSWORD": "{{secret.DB_PASSWORD}}",
+          "PGDATA": "/var/lib/postgresql/data/pgdata"
+        },
+        "generatedSecrets": [ "DB_PASSWORD" ],
+        "storage": { "path": "/var/lib/postgresql/data", "sizeGi": 2 },
+        "runAs": { "user": 70, "group": 70 },
+        "connection": {
+          "ADDRESS": "{{host}}:{{port.pg}}",
+          "DATABASE": "bookclub",
+          "USER": "bookclub",
+          "PASSWORD": "{{secret.DB_PASSWORD}}",
+          "SSLMODE": "disable"
+        }
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "name": "ORGANIZER_ACCOUNTS",
+      "purpose": "组织者账号（假设 A3、AS-4：网站开通时设定，不开放注册）。值为 JSON 数组，每项 {\"username\":\"登录名\",\"displayName\":\"页头显示名\",\"passwordHash\":\"scrypt$...\"}；口令散列用仓库中的 npm run hash-password 生成，机密中不存口令原文。test 值必须包含测试身份 E2E_ORGANIZER_USERNAME 对应的账号，其口令即 E2E_ORGANIZER_PASSWORD。",
+      "environments": [ "dev", "test" ],
+      "required": true
+    },
+    {
+      "name": "TEST_HOOKS_TOKEN",
+      "purpose": "只在测试环境开放的测试时钟请求头与测试数据清理接口的令牌（编码计划 §6.3）。服务据此判断是否开放这两个入口，端到端用例与独立核验用同一个值调用。只为 test 环境提供，任意 32 位以上随机字符串；dev 与正式环境不提供。",
+      "environments": [ "test" ],
+      "required": false
+    }
+  ]
+}
