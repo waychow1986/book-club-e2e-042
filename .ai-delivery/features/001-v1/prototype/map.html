@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型 · 页面与状态总览</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="chrome"></div><main>
+<h1>页面与状态总览</h1>
+<p class="muted">原型数据都是写死的示例；点击即可跳转。每页顶部深色条可切换该页的各种状态。</p>
+<table>
+<tr><th>页面</th><th>状态</th><th>对应验收</th></tr>
+<tr><td colspan="3"><strong>访客（不用登录）</strong></td></tr>
+<tr><td><a href="index.html">首页 · 本月共读</a></td><td><a href="index.html">本月两场（可报 / 已满）</a> · <a href="index.html?state=unpublished">本月未发布</a></td><td>AC1、AC6</td></tr>
+<tr><td><a href="months.html">全部月份</a></td><td>往期、本月、预告</td><td>AC2</td></tr>
+<tr><td><a href="month.html?m=2026-11">月份详情</a></td><td><a href="month.html?m=2026-11">往期</a> · <a href="month.html?m=2027-01">预告</a></td><td>AC2</td></tr>
+<tr><td><a href="signup.html?s=s1">报名</a></td><td><a href="signup.html?s=s1">填写</a> · <a href="signup.html?s=s1&state=invalid">填写有误</a> · <a href="signup.html?s=s1&state=dup">已报名</a> · <a href="signup.html?s=s1&state=ok">成功</a> · <a href="signup.html?s=s2">已满</a> · <a href="signup.html?s=s1&state=justfull">提交时刚满</a> · <a href="signup.html?s=nov1">已截止</a></td><td>AC3–AC6</td></tr>
+<tr><td><a href="cancel.html">取消报名</a></td><td><a href="cancel.html?s=s1">填写</a> · <a href="cancel.html?s=s1&state=notfound">没找到</a> · <a href="cancel.html?s=s1&state=confirm">确认</a> · <a href="cancel.html?s=s2&state=done">已取消（原已满的场恢复可报）</a> · <a href="cancel.html?s=nov1">开始后不能取消</a></td><td>AC7</td></tr>
+<tr><td colspan="3"><strong>组织者（需登录）</strong></td></tr>
+<tr><td><a href="login.html">登录</a></td><td><a href="login.html?state=error">密码错误</a> · <a href="login.html?state=noauth">未登录打开后台被拦下</a> · <a href="login.html?state=loggedout">已退出</a></td><td>AC11</td></tr>
+<tr><td><a href="admin.html">场次与报名</a></td><td><a href="admin.html">正常</a> · <a href="admin.html?state=saved">刚保存</a> · <a href="admin.html?state=empty">一个月份都没有</a></td><td>AC8</td></tr>
+<tr><td><a href="admin-session.html?s=s1">名单与到场</a></td><td><a href="admin-session.html?s=s1">讨论前</a> · <a href="admin-session.html?s=s2">已满</a> · <a href="admin-session.html?s=nov1">已记录到场（含补记）</a> · <a href="admin-session.html?s=nov1&tab=absent">报了名没来</a> · <a href="admin-session.html?s=jan1">52 人</a> · <a href="admin-session.html?s=empty">没人报名</a></td><td>AC8–AC10</td></tr>
+<tr><td><a href="admin-month.html?m=2026-12">书目与场次编辑</a></td><td><a href="admin-month.html?new=1">新增</a> · <a href="admin-month.html?m=2026-12">修改（两场）</a> · <a href="admin-month.html?m=2026-12&state=invalid">填写有误</a> · <a href="admin-month.html?m=2026-12&state=lowcap">上限低于已报名</a></td><td>AC12、AC6</td></tr>
+</table>
+</main>
+<script src="data.js"></script><script src="chrome.js"></script>
+<script>renderChrome({});</script></body></html>

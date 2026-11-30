@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共读社 · 本月共读</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="chrome"></div><main id="main"></main>
+<footer>共读社 · 每月一本书，线下见</footer>
+<script src="data.js"></script><script src="chrome.js"></script>
+<script>
+renderChrome({ nav: 'index', states: [['正常（本月两场：一场可报、一场已满）', 'index.html'], ['本月书目尚未发布', 'index.html?state=unpublished']] });
+var main = document.getElementById('main');
+if (qs('state') === 'unpublished') {
+  main.innerHTML = '<h1>2026年12月 共读</h1>' +
+    '<div class="card empty"><div style="font-size:40px">📚</div><p><strong>本月书目还没有发布</strong>' + rule('R3') + '</p>' +
+    '<p class="muted">组织者发布后会在这里显示。可以先看看其他月份：</p>' +
+    '<p><a class="btn ghost" href="month.html?m=2027-01">2027年1月《人类简史》</a> <a class="btn ghost" href="month.html?m=2026-11">2026年11月《百年孤独》</a></p></div>';
+} else {
+  var m = monthById(CURRENT_MONTH);
+  main.innerHTML = '<h1>' + m.label + ' 共读 <span class="tag cur">本月</span>' + rule('R3') + '</h1>' +
+    '<div class="card">' + bookBlock(m) + '</div>' +
+    '<h2>线下讨论（本月 ' + m.sessions.length + ' 场）</h2>' +
+    '<div class="sessions">' + m.sessions.map(function (s) { return sessionCard(s); }).join('') + '</div>' +
+    '<p class="muted">报名只需填写姓名和手机号，不用注册。讨论开始前可以用报名时的手机号自行取消。</p>' +
+    '<h2>其他月份</h2><div class="card"><ul class="month-list">' +
+    '<li><span class="ml">2027年1月</span><span class="mb">《人类简史》 <span class="tag blue">预告</span></span><a href="month.html?m=2027-01">查看</a></li>' +
+    '<li><span class="ml">2026年11月</span><span class="mb">《百年孤独》 <span class="tag gray">往期</span></span><a href="month.html?m=2026-11">查看</a></li>' +
+    '</ul><p style="margin:10px 0 0"><a href="months.html">全部月份 →</a></p></div>';
+}
+</script></body></html>

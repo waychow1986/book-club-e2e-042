@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共读社 · 月份详情</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="chrome"></div><main id="main"></main>
+<script src="data.js"></script><script src="chrome.js"></script>
+<script>
+var mid = qs('m') || '2026-11';
+renderChrome({ nav: 'months', states: [['往期（已结束）', 'month.html?m=2026-11'], ['预告（后续已发布月份）', 'month.html?m=2027-01'], ['本月', 'month.html?m=2026-12']] });
+var m = monthById(mid);
+var tag = m.id === CURRENT_MONTH ? '<span class="tag cur">本月</span>' : (m.id > CURRENT_MONTH ? '<span class="tag blue">预告</span>' : '<span class="tag gray">往期</span>');
+document.getElementById('main').innerHTML = '<p><a href="months.html">← 全部月份</a></p><h1>' + m.label + ' 共读 ' + tag + '</h1>' +
+  '<div class="card">' + bookBlock(m) + '</div><h2>线下讨论（' + m.sessions.length + ' 场）</h2>' +
+  '<div class="sessions">' + m.sessions.map(function (s) { return sessionCard(s); }).join('') + '</div>';
+</script></body></html>

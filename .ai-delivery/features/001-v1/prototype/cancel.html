@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共读社 · 取消报名</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="chrome"></div><main id="main"></main><div id="modal"></div>
+<script src="data.js"></script><script src="chrome.js"></script>
+<script>
+var sid = qs('s'), state = qs('state') || 'form';
+renderChrome({ nav: 'cancel', states: [
+  ['选择场次', 'cancel.html'], ['填写手机号', 'cancel.html?s=s1'], ['手机号不在名单', 'cancel.html?s=s1&state=notfound'],
+  ['确认取消', 'cancel.html?s=s1&state=confirm'], ['已取消', 'cancel.html?s=s2&state=done'], ['讨论已开始，不能取消', 'cancel.html?s=nov1']] });
+var main = document.getElementById('main');
+var open = Object.keys(SESSIONS).filter(function (k) { return SESSIONS[k].phase !== 'closed'; });
+function label(k) { var s = SESSIONS[k], m = monthById(s.month); return m.label + '《' + m.book + '》' + s.name + ' · ' + s.date + ' ' + s.time; }
+
+function render(st, phone, err) {
+  var sel = '<div class="field"><label>要取消哪一场 *</label><select name="s" onchange="location.href=\'cancel.html?s=\'+this.value"><option value="">请选择场次</option>' +
+    open.map(function (k) { return '<option value="' + k + '"' + (k === sid ? ' selected' : '') + '>' + label(k) + '</option>'; }).join('') + '</select>' +
+    '<div class="hint">只列出还没开始的场次</div></div>';
+  if (sid && SESSIONS[sid].phase === 'closed') {
+    main.innerHTML = '<h1>取消报名</h1><div class="card"><strong>' + label(sid) + '</strong></div><div class="notice bad">这场讨论已经开始，不能再取消报名。</div><p><a href="index.html">返回本月共读</a></p>'; return;
+  }
+  if (st === 'done') {
+    var s = SESSIONS[sid];
+    main.innerHTML = '<div class="card big-ok"><div class="icon">☑️</div><h1>已取消报名</h1><p>' + label(sid) + '</p>' +
+      '<p class="muted">手机号 ' + maskPhone(phone || REGISTRATIONS[sid][0].phone) + ' 的报名已取消，名额已释放' + (sid === 's2' ? '，这一场现在又可以报名了' : '') + '。</p>' +
+      '<p class="muted">讨论开始前如改变主意，可以重新报名（有名额时）。</p>' +
+      '<p><a class="btn ghost" href="index.html">返回本月共读</a></p></div>'; return;
+  }
+  main.innerHTML = '<h1>取消报名</h1><p class="muted">输入报名时填写的手机号即可取消，讨论开始后不能再取消。' + rule('R8') + '</p>' +
+    (st === 'notfound' ? '<div class="notice bad">这一场没有找到这个手机号的报名，请确认场次和手机号是否与报名时一致。</div>' : '') +
+    '<div class="card"><form id="f" novalidate>' + sel +
+    '<div class="field' + (err ? ' err' : '') + '"><label>报名时填写的手机号 *</label><input type="tel" name="phone" maxlength="11" value="' + esc(phone || '') + '" placeholder="11 位手机号">' +
+    '<div class="errmsg">' + (err || '') + '</div></div>' +
+    '<button class="btn danger" type="submit"' + (sid ? '' : ' disabled') + '>取消报名</button></form>' +
+    (sid ? '<p class="hint">演示：本场已报名的手机号如 ' + REGISTRATIONS[sid][0].phone + '；其他号码会提示“没有找到”。</p>' : '') + '</div>';
+  document.getElementById('f').onsubmit = function (e) {
+    e.preventDefault();
+    var p = this.phone.value.trim();
+    if (!/^1[3-9]\d{9}$/.test(p)) return render('form', p, '请填写有效的 11 位手机号码');
+    var hit = REGISTRATIONS[sid].some(function (x) { return x.phone === p; });
+    if (!hit) return render('notfound', p);
+    confirmBox(p);
+  };
+  if (st === 'confirm') confirmBox(REGISTRATIONS[sid][0].phone);
+}
+function confirmBox(p) {
+  document.getElementById('modal').innerHTML = '<div class="modal-bg"><div class="modal"><h2 style="margin-top:0">确定取消报名吗？</h2>' +
+    '<p>' + label(sid) + '</p><p class="muted">手机号 ' + maskPhone(p) + '。取消后名额会让给别人；如果这一场报满了，可能无法再报回来。</p>' +
+    '<p style="text-align:right"><a class="btn ghost" href="cancel.html?s=' + sid + '">再想想</a> <a class="btn danger" href="cancel.html?s=' + sid + '&state=done">确定取消</a></p></div></div>';
+}
+render(state);
+</script></body></html>

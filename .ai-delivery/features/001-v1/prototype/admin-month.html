@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组织者后台 · 书目与场次</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="chrome"></div><main id="main"></main>
+<script src="data.js"></script><script src="chrome.js"></script>
+<script>
+var isNew = qs('new') === '1', mid = qs('m') || '2026-12', state = qs('state');
+renderChrome({ admin: true, nav: isNew ? 'new' : 'admin', states: [
+  ['新增月份', 'admin-month.html?new=1'], ['修改本月（两场）', 'admin-month.html?m=2026-12'], ['填写有误', 'admin-month.html?m=2026-12&state=invalid'],
+  ['上限改得比已报名少', 'admin-month.html?m=2026-12&state=lowcap'], ['修改草稿月份', 'admin-month.html?m=2027-02']] });
+var main = document.getElementById('main');
+var m = isNew ? { label: '', book: '', author: '', intro: '', status: 'draft', sessions: [] } : monthById(mid);
+var sess = isNew ? [{ id: '', date: '', time: '', place: '', cap: '' }] : m.sessions.map(function (k) { return SESSIONS[k]; });
+function iso(d) { var r = /(\d+)年(\d+)月(\d+)日/.exec(d || ''); return r ? r[1] + '-' + ('0' + r[2]).slice(-2) + '-' + ('0' + r[3]).slice(-2) : ''; }
+function t1(t, i) { return t ? t.split('–')[i] : ''; }
+var errs = state === 'invalid' ? { book: '请填写书名', date0: '请选择日期', cap1: '人数上限需为 1–200 的整数' } : {};
+if (state === 'lowcap') sess[0] = Object.assign({}, sess[0], { cap: 10 });
+
+function sessBlock(s, i) {
+  var n = s.id ? regCount(s.id) : 0, e = function (k) { return errs[k + i] ? ' err' : ''; };
+  var low = s.id && +s.cap < n;
+  return '<div class="sess-edit"><div style="display:flex;justify-content:space-between;align-items:center"><strong>第 ' + (i + 1) + ' 场</strong>' +
+    (n ? '<span class="muted">已有 ' + n + ' 人报名，不能删除' + rule('R12') + '</span>' : '<a href="#" class="del" data-i="' + i + '" style="color:#b3261e">删除这一场</a>') + '</div>' +
+    '<div class="grid" style="margin-top:8px">' +
+    '<div class="field' + e('date') + '"><label>日期 *</label><input type="date" value="' + (errs['date' + i] ? '' : iso(s.date)) + '"><div class="errmsg">' + (errs['date' + i] || '') + '</div></div>' +
+    '<div class="field"><label>开始时间 *</label><input type="time" value="' + t1(s.time, 0) + '"></div>' +
+    '<div class="field"><label>结束时间 *' + rule('R4') + '</label><input type="time" value="' + t1(s.time, 1) + '"></div>' +
+    '<div class="field' + e('cap') + '"><label>人数上限 *' + rule('R16') + '</label><input type="number" min="1" max="200" value="' + (errs['cap' + i] ? '0' : s.cap) + '"><div class="errmsg">' + (errs['cap' + i] || '') + '</div></div>' +
+    '<div class="field wide"><label>地点 *</label><input type="text" maxlength="100" value="' + esc(s.place) + '" style="max-width:100%"></div></div>' +
+    (low ? '<div class="notice warn" style="margin:0">人数上限（' + s.cap + '）比已报名人数（' + n + '）少：已报名的 ' + n + ' 人都保留，这一场不再接受新报名。</div>' : '') + '</div>';
+}
+function render() {
+  main.innerHTML = '<p><a href="admin.html">← 场次与报名</a></p><h1>' + (isNew ? '新增月份' : '编辑 ' + m.label + ' 书目与场次') + '</h1>' +
+    (state === 'invalid' ? '<div class="notice bad">有 3 处需要修改，保存没有成功。</div>' : '') +
+    '<form id="f" novalidate><div class="card"><h2 style="margin-top:0">书目</h2>' +
+    '<div class="field"><label>月份 *</label><input type="month" value="' + (isNew ? '2027-02' : m.id) + '"' + (isNew ? '' : ' disabled') + '>' +
+    (isNew ? '<div class="hint">每个月只有一本共读书目</div>' : '') + '</div>' +
+    '<div class="field' + (errs.book ? ' err' : '') + '"><label>书名 *</label><input type="text" maxlength="60" value="' + (errs.book ? '' : esc(m.book)) + '"><div class="errmsg">' + (errs.book || '') + '</div></div>' +
+    '<div class="field"><label>作者 *</label><input type="text" maxlength="60" value="' + esc(m.author === '—' ? '' : m.author) + '"></div>' +
+    '<div class="field"><label>简介（选填）' + rule('R10') + '</label><textarea rows="3" maxlength="300">' + esc(m.intro) + '</textarea></div></div>' +
+    '<div class="card"><h2 style="margin-top:0">线下讨论场次</h2><p class="muted">一般每月一场，也可以添加多场；报名、上限和到场按场分别计算。</p>' +
+    '<div id="ss">' + sess.map(sessBlock).join('') + '</div><a href="#" id="add" class="btn ghost small">＋ 添加一场</a></div>' +
+    '<div class="card"><h2 style="margin-top:0">发布' + rule('R11') + '</h2>' +
+    '<label style="display:block;margin:6px 0"><input type="radio" name="st"' + (m.status === 'published' ? ' checked' : '') + '> 已发布：访客能看到并报名</label>' +
+    '<label style="display:block;margin:6px 0"><input type="radio" name="st"' + (m.status !== 'published' ? ' checked' : '') + '> 草稿：只有组织者能看到</label>' +
+    '<p class="hint">修改日期、时间、地点不会通知已报名的人（本网站不发短信或邮件），请自行告知。</p></div>' +
+    '<p><button class="btn" type="submit">保存</button> <a class="btn ghost" href="admin.html">取消</a></p></form>';
+  document.getElementById('add').onclick = function (e) { e.preventDefault(); sess.push({ id: '', date: '', time: '', place: '', cap: '' }); render(); };
+  [].forEach.call(document.querySelectorAll('.del'), function (a) { a.onclick = function (e) { e.preventDefault(); sess.splice(+a.dataset.i, 1); render(); }; });
+  document.getElementById('f').onsubmit = function (e) { e.preventDefault(); location.href = 'admin.html?state=saved'; };
+}
+render();
+</script></body></html>
