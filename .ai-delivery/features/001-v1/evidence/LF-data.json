@@ -1,0 +1,83 @@
+{
+  "noschedule_desktop": "下一场讨论\n\n近期还没有安排线下讨论\n\n组织者发布新场次后会显示在这里。",
+  "noschedule_mobile": "下一场讨论\n\n近期还没有安排线下讨论\n\n组织者发布新场次后会显示在这里。",
+  "sweep": [
+    {
+      "kind": "visitor",
+      "path": "/",
+      "sw": 390,
+      "iw": 390,
+      "offscreen": []
+    },
+    {
+      "kind": "visitor",
+      "path": "/months",
+      "sw": 390,
+      "iw": 390,
+      "offscreen": []
+    },
+    {
+      "kind": "visitor",
+      "path": "/month?m=2354-03",
+      "sw": 390,
+      "iw": 390,
+      "offscreen": []
+    },
+    {
+      "kind": "visitor",
+      "path": "/signup?session=54",
+      "sw": 390,
+      "iw": 390,
+      "offscreen": []
+    },
+    {
+      "kind": "visitor",
+      "path": "/cancel",
+      "sw": 390,
+      "iw": 390,
+      "offscreen": []
+    },
+    {
+      "kind": "visitor",
+      "path": "/admin/login",
+      "sw": 390,
+      "iw": 390,
+      "offscreen": []
+    },
+    {
+      "kind": "visitor",
+      "path": "/no-such-page",
+      "sw": 390,
+      "iw": 390,
+      "offscreen": []
+    },
+    {
+      "kind": "admin",
+      "path": "/admin",
+      "sw": 390,
+      "iw": 390,
+      "offscreen": []
+    },
+    {
+      "kind": "admin",
+      "path": "/admin/session?id=54",
+      "sw": 390,
+      "iw": 390,
+      "offscreen": []
+    },
+    {
+      "kind": "admin",
+      "path": "/admin/month?m=2354-03",
+      "sw": 390,
+      "iw": 390,
+      "offscreen": []
+    },
+    {
+      "kind": "admin",
+      "path": "/admin/month?new=1",
+      "sw": 390,
+      "iw": 390,
+      "offscreen": []
+    }
+  ]
+}

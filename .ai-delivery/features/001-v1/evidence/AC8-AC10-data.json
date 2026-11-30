@@ -1,0 +1,272 @@
+{
+  "S": 54,
+  "reg_名单乙": 201,
+  "reg_名单丙": 201,
+  "reg_名单甲": 201,
+  "overview": "2354年3月 · 《名单核验书》名单作者 本月\n编辑\n场次\t日期时间\t地点\t报名 / 上限\t到场\t\n第 1 场\t2354-03-10 14:00–16:00（周三）\t名单地点\t3 / 4\t未开始\t名单",
+  "rosterTable": "到场\t#\t姓名\t手机号\t报名时间\t状态\t\n\t1\t名单丙\t13811110003\t2354-03-03 08:00\t未到场\t\n\t2\t名单甲\t13811110001\t2354-03-04 09:00\t未到场\t\n\t3\t名单乙\t13811110002\t2354-03-05 10:00\t未到场\t",
+  "statsInitial": {
+    "stat-registration": "3 / 4 报名 / 人数上限",
+    "stat-attended": "0 到场人数",
+    "stat-attended-registered": "0 其中报名到场",
+    "stat-walkin": "0 其中未报名到场",
+    "stat-no-show": "3 报了名没来"
+  },
+  "statusMsg": [
+    "已记为到场：名单丙"
+  ],
+  "statsAfterCheck": {
+    "stat-registration": "3 / 4 报名 / 人数上限",
+    "stat-attended": "2 到场人数",
+    "stat-attended-registered": "2 其中报名到场",
+    "stat-walkin": "0 其中未报名到场",
+    "stat-no-show": "1 报了名没来"
+  },
+  "tabsAfterCheck": [
+    "全部（3）",
+    "到场名单（2）",
+    "报了名没来（1）"
+  ],
+  "attendedView": "到场\t#\t姓名\t手机号\t报名时间\t状态\t\n\t1\t名单丙\t13811110003\t2354-03-03 08:00\t已到场\t\n\t2\t名单甲\t13811110001\t2354-03-04 09:00\t已到场\t",
+  "noShowView": "到场\t#\t姓名\t手机号\t报名时间\t状态\t\n\t1\t名单乙\t13811110002\t2354-03-05 10:00\t未到场\t",
+  "afterReload": {
+    "stats": {
+      "stat-registration": "3 / 4 报名 / 人数上限",
+      "stat-attended": "2 到场人数",
+      "stat-attended-registered": "2 其中报名到场",
+      "stat-walkin": "0 其中未报名到场",
+      "stat-no-show": "1 报了名没来"
+    },
+    "checked": {
+      "甲": true,
+      "乙": false,
+      "丙": true
+    }
+  },
+  "afterUncheck": {
+    "registrationCount": 3,
+    "capacity": 4,
+    "attendedCount": 1,
+    "attendedRegisteredCount": 1,
+    "walkinCount": 0,
+    "noShowCount": 2
+  },
+  "afterRecheck": {
+    "registrationCount": 3,
+    "capacity": 4,
+    "attendedCount": 2,
+    "attendedRegisteredCount": 2,
+    "walkinCount": 0,
+    "noShowCount": 1
+  },
+  "apiRoster9": {
+    "session": {
+      "id": 54,
+      "month": "2354-03",
+      "index": 1,
+      "date": "2354-03-10",
+      "startTime": "14:00",
+      "endTime": "16:00",
+      "startsAt": "2354-03-10T14:00:00+08:00",
+      "endsAt": "2354-03-10T16:00:00+08:00",
+      "location": "名单地点",
+      "status": "open",
+      "capacity": 4,
+      "registrationCount": 3,
+      "full": false,
+      "started": false,
+      "attendedCount": 2,
+      "walkinCount": 0,
+      "bookTitle": "名单核验书",
+      "bookAuthor": "名单作者"
+    },
+    "stats": {
+      "registrationCount": 3,
+      "capacity": 4,
+      "attendedCount": 2,
+      "attendedRegisteredCount": 2,
+      "walkinCount": 0,
+      "noShowCount": 1
+    },
+    "entries": [
+      {
+        "kind": "registration",
+        "id": 56,
+        "name": "名单丙",
+        "phone": "13811110003",
+        "registeredAt": "2354-03-03T08:00:00+08:00",
+        "attended": true
+      },
+      {
+        "kind": "registration",
+        "id": 57,
+        "name": "名单甲",
+        "phone": "13811110001",
+        "registeredAt": "2354-03-04T09:00:00+08:00",
+        "attended": true
+      },
+      {
+        "kind": "registration",
+        "id": 55,
+        "name": "名单乙",
+        "phone": "13811110002",
+        "registeredAt": "2354-03-05T10:00:00+08:00",
+        "attended": false
+      }
+    ]
+  },
+  "walkinEmpty": {
+    "text": "姓名 *\n请填写姓名\n手机号（选填）\n补记到场",
+    "stats": {
+      "registrationCount": 3,
+      "capacity": 4,
+      "attendedCount": 2,
+      "attendedRegisteredCount": 2,
+      "walkinCount": 0,
+      "noShowCount": 1
+    }
+  },
+  "walkinBadPhone": {
+    "text": "姓名 *\n手机号（选填）\n请填写有效的 11 位手机号码\n补记到场",
+    "stats": {
+      "registrationCount": 3,
+      "capacity": 4,
+      "attendedCount": 2,
+      "attendedRegisteredCount": 2,
+      "walkinCount": 0,
+      "noShowCount": 1
+    }
+  },
+  "walkinOk": {
+    "registrationCount": 3,
+    "capacity": 4,
+    "attendedCount": 3,
+    "attendedRegisteredCount": 2,
+    "walkinCount": 1,
+    "noShowCount": 1
+  },
+  "walkinStatusMsg": [
+    "已补记到场：补记丁"
+  ],
+  "tableAfterWalkin": "到场\t#\t姓名\t手机号\t报名时间\t状态\t\n\t1\t名单丙\t13811110003\t2354-03-03 08:00\t已到场\t\n\t2\t名单甲\t13811110001\t2354-03-04 09:00\t已到场\t\n\t3\t名单乙\t13811110002\t2354-03-05 10:00\t未到场\t\n—\t4\t补记丁\t未填\t补记 2354-03-05 12:00\t未报名到场\t删除",
+  "tabsAfterWalkin": [
+    "全部（4）",
+    "到场名单（3）",
+    "报了名没来（1）"
+  ],
+  "statsAfterWalkin": {
+    "stat-registration": "3 / 4 报名 / 人数上限",
+    "stat-attended": "3 到场人数",
+    "stat-attended-registered": "2 其中报名到场",
+    "stat-walkin": "1 其中未报名到场",
+    "stat-no-show": "1 报了名没来"
+  },
+  "attendedViewWalkin": "到场\t#\t姓名\t手机号\t报名时间\t状态\t\n\t1\t名单丙\t13811110003\t2354-03-03 08:00\t已到场\t\n\t2\t名单甲\t13811110001\t2354-03-04 09:00\t已到场\t\n—\t3\t补记丁\t未填\t补记 2354-03-05 12:00\t未报名到场\t删除",
+  "publicStatusAfterWalkin": "open",
+  "fourthReg": 201,
+  "statsAfter4th": {
+    "registrationCount": 4,
+    "capacity": 4,
+    "attendedCount": 3,
+    "attendedRegisteredCount": 2,
+    "walkinCount": 1,
+    "noShowCount": 2
+  },
+  "publicAfter4th": "full",
+  "search": "到场\t#\t姓名\t手机号\t报名时间\t状态\t\n\t1\t名单乙\t13811110002\t2354-03-05 10:00\t未到场\t",
+  "afterThinkDelete": 1,
+  "afterDelete": {
+    "registrationCount": 4,
+    "capacity": 4,
+    "attendedCount": 2,
+    "attendedRegisteredCount": 2,
+    "walkinCount": 0,
+    "noShowCount": 2
+  },
+  "finalRoster": {
+    "session": {
+      "id": 54,
+      "month": "2354-03",
+      "index": 1,
+      "date": "2354-03-10",
+      "startTime": "14:00",
+      "endTime": "16:00",
+      "startsAt": "2354-03-10T14:00:00+08:00",
+      "endsAt": "2354-03-10T16:00:00+08:00",
+      "location": "名单地点",
+      "status": "full",
+      "capacity": 4,
+      "registrationCount": 4,
+      "full": true,
+      "started": false,
+      "attendedCount": 3,
+      "walkinCount": 1,
+      "bookTitle": "名单核验书",
+      "bookAuthor": "名单作者"
+    },
+    "stats": {
+      "registrationCount": 4,
+      "capacity": 4,
+      "attendedCount": 3,
+      "attendedRegisteredCount": 2,
+      "walkinCount": 1,
+      "noShowCount": 2
+    },
+    "entries": [
+      {
+        "kind": "registration",
+        "id": 56,
+        "name": "名单丙",
+        "phone": "13811110003",
+        "registeredAt": "2354-03-03T08:00:00+08:00",
+        "attended": true
+      },
+      {
+        "kind": "registration",
+        "id": 57,
+        "name": "名单甲",
+        "phone": "13811110001",
+        "registeredAt": "2354-03-04T09:00:00+08:00",
+        "attended": true
+      },
+      {
+        "kind": "registration",
+        "id": 55,
+        "name": "名单乙",
+        "phone": "13811110002",
+        "registeredAt": "2354-03-05T10:00:00+08:00",
+        "attended": false
+      },
+      {
+        "kind": "registration",
+        "id": 58,
+        "name": "名单戊",
+        "phone": "13811110005",
+        "registeredAt": "2354-03-05T12:00:00+08:00",
+        "attended": false
+      },
+      {
+        "kind": "walkin",
+        "id": 5,
+        "name": "补记丁",
+        "phone": "15900001111",
+        "recordedAt": "2354-03-05T12:00:00+08:00"
+      }
+    ]
+  },
+  "mobileScroll": {
+    "doc": [
+      390,
+      390
+    ],
+    "container": [
+      620,
+      356,
+      "auto"
+    ]
+  },
+  "overviewMobileScroll": [
+    390,
+    390
+  ]
+}

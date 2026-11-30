@@ -1,0 +1,175 @@
+{
+  "ids": {
+    "A": 48,
+    "B": 49,
+    "C": 50,
+    "D": 51
+  },
+  "fillResponses": [
+    {
+      "status": 201,
+      "sessionStatus": "open"
+    },
+    {
+      "status": 201,
+      "sessionStatus": "full"
+    }
+  ],
+  "cardA": {
+    "text": "第 1 场\n已满\n时间2352-03-10 14:00–16:00（周一）\n地点满额地点A\n已满\n名额已报满，不设候补\n取消我的报名",
+    "signupLinks": [
+      "取消我的报名"
+    ],
+    "cancelLinks": 1
+  },
+  "waitlistWordOnPage": [
+    "候补，可以看看 2352-03-12 14:00 那一场",
+    "候补"
+  ],
+  "fullPageHasForm": 0,
+  "apiFull": {
+    "status": 409,
+    "body": {
+      "error": "这一场已经报满，不设候补",
+      "code": "SESSION_FULL"
+    }
+  },
+  "rosterA": {
+    "registrationCount": 2,
+    "capacity": 2,
+    "attendedCount": 0,
+    "attendedRegisteredCount": 0,
+    "walkinCount": 0,
+    "noShowCount": 2
+  },
+  "publicA": {
+    "id": 48,
+    "month": "2352-03",
+    "index": 1,
+    "date": "2352-03-10",
+    "startTime": "14:00",
+    "endTime": "16:00",
+    "startsAt": "2352-03-10T14:00:00+08:00",
+    "endsAt": "2352-03-10T16:00:00+08:00",
+    "location": "满额地点A",
+    "status": "full",
+    "bookTitle": "满额核验书",
+    "bookAuthor": "满额作者",
+    "siblings": [
+      {
+        "id": 49,
+        "month": "2352-03",
+        "index": 2,
+        "date": "2352-03-12",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "startsAt": "2352-03-12T14:00:00+08:00",
+        "endsAt": "2352-03-12T16:00:00+08:00",
+        "location": "备选地点B",
+        "status": "open"
+      },
+      {
+        "id": 50,
+        "month": "2352-03",
+        "index": 3,
+        "date": "2352-03-14",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "startsAt": "2352-03-14T14:00:00+08:00",
+        "endsAt": "2352-03-14T16:00:00+08:00",
+        "location": "刚满地点C",
+        "status": "open"
+      },
+      {
+        "id": 51,
+        "month": "2352-03",
+        "index": 4,
+        "date": "2352-03-16",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "startsAt": "2352-03-16T14:00:00+08:00",
+        "endsAt": "2352-03-16T16:00:00+08:00",
+        "location": "并发地点D",
+        "status": "open"
+      }
+    ]
+  },
+  "raceResp": [
+    {
+      "status": 409,
+      "body": {
+        "error": "这一场已经报满，不设候补",
+        "code": "SESSION_FULL"
+      }
+    }
+  ],
+  "rosterC": {
+    "registrationCount": 2,
+    "capacity": 2,
+    "attendedCount": 0,
+    "attendedRegisteredCount": 0,
+    "walkinCount": 0,
+    "noShowCount": 2
+  },
+  "concurrency": {
+    "statuses": [
+      201,
+      201,
+      409,
+      201,
+      409,
+      201,
+      201,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409,
+      409
+    ],
+    "created": 5,
+    "full": 15,
+    "roster": {
+      "registrationCount": 5,
+      "capacity": 5,
+      "attendedCount": 0,
+      "attendedRegisteredCount": 0,
+      "walkinCount": 0,
+      "noShowCount": 5
+    },
+    "publicStatus": "full"
+  },
+  "adminRegionText": "2352年3月 · 《满额核验书》满额作者 本月\n编辑\n场次\t日期时间\t地点\t报名 / 上限\t到场\t\n第 1 场\t2352-03-10 14:00–16:00（周一）\t满额地点A\t2 / 2 已满\t未开始\t名单\n第 2 场\t2352-03-12 14:00–16:00（周三）\t备选地点B\t0 / 3\t未开始\t名单\n第 3 场\t2352-03-14 14:00–16:00（周五）\t刚满地点C\t2 / 2 已满\t未开始\t名单\n第 4 场\t2352-03-16 14:00–16:00（周日）\t并发地点D\t5 / 5 已满\t未开始\t名单",
+  "lowerHint": [
+    "",
+    "已有 3 人报名，上限改为 2 后不再接受新报名，已有报名保留",
+    "",
+    ""
+  ],
+  "afterLower": {
+    "roster": {
+      "registrationCount": 3,
+      "capacity": 2,
+      "attendedCount": 0,
+      "attendedRegisteredCount": 0,
+      "walkinCount": 0,
+      "noShowCount": 3
+    },
+    "public": "full"
+  },
+  "afterLowerNew": {
+    "status": 409,
+    "body": {
+      "error": "这一场已经报满，不设候补",
+      "code": "SESSION_FULL"
+    }
+  },
+  "monthText": "← 全部月份\n\n2352年3月 共读 本月\n满额核验书\n《满额核验书》\n\n满额作者 著\n\n线下讨论（4 场）\n第 1 场\n已满\n时间2352-03-10 14:00–16:00（周一）\n地点满额地点A\n已满\n名额已报满，不设候补\n取消我的报名\n第 2 场\n已满\n时间2352-03-12 14:00–16:00（周三）\n地点备选地点B\n已满\n名额已报满，不设候补\n取消我的报名\n第 3 场\n已满\n时间2352-03-14 14:00–16:00（周五）\n地点刚满地点C\n已满\n名额已报满，不设候补\n取消我的报名\n第 4 场\n已满\n时间2352-03-16 14:00–16:00（周日）\n地点并发地点D\n已满\n名额已报满，不设候补\n取消我的报名"
+}
