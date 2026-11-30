@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "按技术负责人退回意见修订编码计划：取消响应改用不含 status 的 SessionInfo 并补已满场次报过/没报过对比测试；名单查看方式改为标签页、按钮与链接穷举理顺；写明错误响应约定与日志白名单（数据库 detail/message 不进日志）；有补记的场次不能删除（SESSION_HAS_ATTENDANCE，外键全部 restrict）；补 FR-021、FR-028 说明文字；接口与数据表写到字段类型与非空；写明正式环境组织者账号提供方式与测试入口在正式环境不存在的三层保证；新增 R-9（发布注入）与 R-10（FR-018/FR-019 规格张力，提请技术负责人判断）。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/plan.md",
+    "docs/dependencies.json",
+    ".ai-delivery/features/001-v1/.state/results/NR-DLV-20261130-E1120EE5A110-0019.json"
+  ]
+}
