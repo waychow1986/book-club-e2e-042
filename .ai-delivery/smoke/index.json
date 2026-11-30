@@ -1,0 +1,20 @@
+{
+  "schemaVersion" : 2,
+  "cases" : [ {
+    "id" : "SMK-001",
+    "title" : "访客报名主流程（报名成功、重复、输入校验、报满）",
+    "command" : "npm ci --no-audit --no-fund && npx playwright test --config e2e/playwright.config.mjs e2e/signup.spec.mjs",
+    "source" : {
+      "deliveryId" : "DLV-20261130-E1120EE5A110"
+    },
+    "lastSeconds" : null
+  }, {
+    "id" : "SMK-002",
+    "title" : "组织者名单、勾选到场与补记",
+    "command" : "npm ci --no-audit --no-fund && npx playwright test --config e2e/playwright.config.mjs e2e/admin-roster.spec.mjs",
+    "source" : {
+      "deliveryId" : "DLV-20261130-E1120EE5A110"
+    },
+    "lastSeconds" : null
+  } ]
+}
