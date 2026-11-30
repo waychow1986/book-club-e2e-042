@@ -2,27 +2,20 @@
   "schemaVersion": 1,
   "stepId": "prototype",
   "result": "continue",
-  "reply": "第 2 轮按你的意见在上一版上改好了。打开方式不变：`prototype/index.html`。\n\n**改了什么**\n- **首页新增“下一场讨论”**：放在首页最上方，用醒目的大卡片显示离现在最近、还没开始的那一场。卡片上有日期、时间、地点和要读的书，点“立即报名”直接进报名页。首页顶部深色条还能切换三种情况：下一场已满、下一场在下个月、近期没有安排。\n- **R5**：访客看到的页面只显示“可报名 / 已满”，去掉了已报人数、剩余名额和进度条。组织者后台照常显示人数和上限。\n- **R10**：书目只填书名和作者。访客页面和编辑页的简介都去掉了。\n- **其余 15 条规则**按推荐定下来，画面上的“待定”标记也去掉了。规则清单（`rules.html`）写明了每条的结论。\n\n**还有 1 条要你决定**\nR18：首页的“下一场讨论”具体怎么选？\n- 推荐：选离现在最近、还没开始的那一场，可以是下个月的。如果这场已经报满，照样显示并标“已满”，旁边给出一场还能报名的场次。如果近期没有还没开始的场次，就显示“近期还没有安排线下讨论”。\n- 备选：跳过已报满的场次，直接显示最近一场还能报名的。\n\n你回复“R18 按推荐”或“选备选”就行。没有其他意见的话，就可以批准原型了。",
-  "summary": "第 2 轮原型：首页新增醒目的“下一场讨论”；R5 访客只看“可报名 / 已满”；R10 书目去掉简介；其余规则按推荐定下，只剩 R18 待定。",
+  "reply": "收到，R18 按推荐定下来了。\n\n**这一轮改了什么**\n- 画面和交互没有变化。\n- 去掉了首页“下一场讨论”卡片上的“待定 R18”标记。\n- 规则清单（`rules.html`）和 `ROUNDS.md` 第 3 轮里，R18 都改为已定。\n\n到这一轮，原型里新增的 18 条规则都已由你决定：R5、R10 选了备选，其余按推荐。现在没有待定规则了。\n\n原型入口还是 `prototype/index.html`。没有其他意见的话，可以批准原型。批准后，原型就是后面写规格、做编码计划、实现和核验时对照的界面依据。",
+  "summary": "第 3 轮原型：R18 按推荐定下，全部 18 条规则已定，画面不变，等待批准。",
   "asks": [],
   "outputs": [
-    ".ai-delivery/features/001-v1/prototype/index.html",
-    ".ai-delivery/features/001-v1/prototype/signup.html",
-    ".ai-delivery/features/001-v1/prototype/admin-month.html",
-    ".ai-delivery/features/001-v1/prototype/rules.html",
-    ".ai-delivery/features/001-v1/prototype/map.html",
-    ".ai-delivery/features/001-v1/prototype/style.css",
     ".ai-delivery/features/001-v1/prototype/data.js",
     ".ai-delivery/features/001-v1/prototype/chrome.js",
+    ".ai-delivery/features/001-v1/prototype/rules.html",
     ".ai-delivery/features/001-v1/prototype/ROUNDS.md",
     ".ai-delivery/features/001-v1/.state/results/NR-DLV-20261130-E1120EE5A110-0008-c1.json"
   ],
   "prototype": {
     "entry": "prototype/index.html",
-    "round": 2,
+    "round": 3,
     "commitSha": null,
-    "newRules": [
-      "R18 首页“下一场讨论”取开始时间最近、还没开始的一场（可以在下个月）；已满时照样显示并标“已满”，指向一场还能报名的场次；没有未开始的场次时显示“近期还没有安排线下讨论”"
-    ]
+    "newRules": []
   }
 }

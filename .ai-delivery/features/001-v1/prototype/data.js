@@ -59,6 +59,6 @@ function monthById(id) { return MONTHS.filter(function (m) { return m.id === id;
 function qs(name) { var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : null; }
 function maskPhone(p) { return p ? p.slice(0, 3) + '****' + p.slice(7) : ''; }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-/* 第 2 轮：仍待定的规则才在画面上标“待定”；已定规则见 rules.html */
-var PENDING_RULES = ['R18'];
+/* 仍待定的规则才在画面上标“待定”；已定规则见 rules.html */
+var PENDING_RULES = []; /* 第 3 轮：全部规则已定 */
 function rule(id) { if (PENDING_RULES.indexOf(id) < 0) return ''; return ' <a class="tbd" href="rules.html#' + id + '" title="待定规则，点击查看">待定 ' + id + '</a>'; }

@@ -4,7 +4,7 @@ function renderChrome(opt) {
     var on = (location.pathname.split('/').pop() + location.search) === s[1] || (opt.cur && opt.cur === s[0]);
     return '<a href="' + s[1] + '"' + (on ? ' class="on"' : '') + '>' + s[0] + '</a>';
   }).join('');
-  var bar = '<div class="proto-bar"><span>原型 · 第 2 轮 · 假定今天 ' + TODAY_LABEL + '</span>' +
+  var bar = '<div class="proto-bar"><span>原型 · 第 3 轮 · 假定今天 ' + TODAY_LABEL + '</span>' +
     '<a href="map.html">页面与状态总览</a><a href="rules.html">规则清单</a>' +
     (states ? '<span>本页状态：</span><span class="states">' + states + '</span>' : '') + '</div>';
   var head;
