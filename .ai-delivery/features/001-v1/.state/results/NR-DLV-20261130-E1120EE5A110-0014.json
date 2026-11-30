@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "按 spec.accept 退回意见修订规格：取消报名对报过名与没报过名的手机号统一回复、不透露是否报过名（FR-018、FR-019、LF-005、行为模型、第 10 节），并把替人取消写为已接受的已知风险，范围不变。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/spec.md",
+    ".ai-delivery/features/001-v1/.state/results/NR-DLV-20261130-E1120EE5A110-0014.json"
+  ]
+}
