@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "按部署声明校验反馈，把 docs/deployment.json 中两条 errorLogRules 改为扁平形式（kind: structured，field/values/messageField），识别内容与严重度不变；plan.md 的 §7.3 示例与风险 R-1 已同步更新，其余计划不变。",
+  "asks": [],
+  "outputs": [
+    "docs/deployment.json",
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/.state/results/NR-DLV-20261130-E1120EE5A110-0017.json"
+  ]
+}

@@ -418,7 +418,7 @@ RosterEntry =
 
 ### 7.3 错误日志识别规则 `operations.errorLogRules`（已写出）
 
-应用日志是 pino JSON 行，`level` 为文字，消息在 `msg`：
+应用日志是 pino JSON 行，`level` 为文字，消息在 `msg`。每条规则写成扁平形式，例如 `{ "name": "app-error-log", "kind": "structured", "field": "level", "values": ["error","fatal"], "messageField": "msg", "severity": "high" }`：
 
 | 规则 | 写法 | 识别 | 严重度 |
 |---|---|---|---|
@@ -446,7 +446,7 @@ RosterEntry =
 
 | 编号 | 风险 / 假设 | 证据与影响 | 验证方式与后备做法 |
 |---|---|---|---|
-| R-1 | 待验证假设：`errorLogRules` 的规则写成 `{ name, structured: { field, values, messageField }, severity, threshold }`。`runtime/candidate.md` 列出了 `structured`/`pattern` 与各字段名，但没有给出完整示例 | 写法不对时，部署声明会在交接时被整份拒收，并指出字段位置 | 按平台反馈中的字段位置改写这两条规则，识别内容不变 |
+| R-1 | 已按平台检查结论修正：`errorLogRules` 每条规则写成扁平形式 `{ name, kind: "structured", field, values, messageField?, severity?, threshold? }`（按正则匹配的规则写成 `{ name, kind: "pattern", pattern, … }`）。上一版写成嵌套的 `structured: { … }`，被部署声明校验拒收 | 已改正，识别内容不变 | 交接时由部署声明校验确认 |
 | R-2 | 待验证假设：应用机密的 `test` 值同时注入测试环境中的服务容器和 `functionalTests`。`catalog-facts.md` 写的是“应用机密按环境注入”，`candidate.md` 写明会注入 `functionalTests` | `TEST_HOOKS_TOKEN` 没注入服务时，测试时钟与清理入口不开放，AC1（当月）和“下一场讨论”的端到端用例就无法隔离数据 | 第 8 步端到端用例一开始先请求一次带令牌的测试时钟，失败就报错并写明原因。后备做法：用 `asks` 请技术负责人决定是否改为部署声明中的其他注入方式 |
 | R-3 | `@playwright/test` 的版本要和 Pod 预装的 Chromium 一致。在本计划会话的环境里没找到预装的 Playwright | 版本不一致时浏览器启动失败 | 实现开始时先用 `npx playwright --version` 或全局 `node_modules` 查到预装版本，在 `package.json` 中精确锁定（不带 `^`）。查不到时用 `npx playwright install chromium`（需要网络），并在实现报告中写明 |
 | R-4 | 假设构建（ACR Tasks）和 Pod 都能访问 npm 公共源 | 访问不了时 `npm ci` 失败 | 当作平台问题交技术负责人；运行时依赖只有 4 个直接依赖，影响面小 |
@@ -475,4 +475,4 @@ RosterEntry =
 
 ## 12. 需要决定的事项
 
-无。上面 R-1、R-2、R-3 是待验证的技术假设，各自已写明后备做法，不影响本计划批准。
+无。R-1 已按平台检查修正；R-2、R-3 是待验证的技术假设，各自已写明后备做法，不影响本计划批准。

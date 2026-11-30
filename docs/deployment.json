@@ -17,25 +17,23 @@
     "errorLogRules": [
       {
         "name": "app-error-log",
-        "structured": {
-          "field": "level",
-          "values": [
-            "error",
-            "fatal"
-          ],
-          "messageField": "msg"
-        },
+        "kind": "structured",
+        "field": "level",
+        "values": [
+          "error",
+          "fatal"
+        ],
+        "messageField": "msg",
         "severity": "high"
       },
       {
         "name": "db-unavailable",
-        "structured": {
-          "field": "code",
-          "values": [
-            "DB_UNAVAILABLE"
-          ],
-          "messageField": "msg"
-        },
+        "kind": "structured",
+        "field": "code",
+        "values": [
+          "DB_UNAVAILABLE"
+        ],
+        "messageField": "msg",
         "severity": "medium",
         "threshold": {
           "windowMinutes": 5,
