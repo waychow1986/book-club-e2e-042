@@ -72,6 +72,12 @@
 
 实现顺序与提交：1–7 → 8 + 报名/取消（AC3–AC7）→ 浏览（AC1、AC2）→ 登录拦截（AC11）→ 维护（AC12、AC6 上限）→ 名单与到场（AC8–AC10）→ 测试钩子与端到端用例 → Dockerfile。每条验收标准对应的单元 / 集成 / 端到端测试先写（`tdd.md`），通过后再提交。
 
+**实现时的非实质调整**（实现阶段补记，不改变范围、接口契约、数据模型、依赖与部署声明）：
+
+- 文件拆分：路由共用的部分另放 `src/errors.js`（`ApiError`）、`src/queries.js`（按月份读场次与计数）、`src/present.js`（接口对象构造）、`src/routes/pages.js`（静态页面路径）；后台页面共用的页头与登录拦截放 `public/admin/admin-common.js`；未知页面返回 `public/404.html`；端到端用例的 `globalSetup` 放 `e2e/global-setup.mjs`。
+- 集成测试按主题分为 `signup`、`cancel-uniform`、`browse`、`admin`、`test-hooks`、`log-privacy` 六个文件，覆盖内容与 §8 相同。
+- 提交顺序：后端（全部接口与集成测试）一次提交，页面与端到端用例一次提交，部署文件与报告一次提交，而不是逐条验收标准各一次。
+
 ## 3. 数据模型（`migrations/001_init.sql`）
 
 时间一律存 `timestamptz`（ISO 8601），按北京时间（UTC+8，AS-1）换算输入与输出。下表“约束”列写明每个字段是否非空；没写“可空”的字段一律 `not null`。
