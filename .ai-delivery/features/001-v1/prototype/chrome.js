@@ -4,8 +4,8 @@ function renderChrome(opt) {
     var on = (location.pathname.split('/').pop() + location.search) === s[1] || (opt.cur && opt.cur === s[0]);
     return '<a href="' + s[1] + '"' + (on ? ' class="on"' : '') + '>' + s[0] + '</a>';
   }).join('');
-  var bar = '<div class="proto-bar"><span>原型 · 第 1 轮 · 假定今天 ' + TODAY_LABEL + '</span>' +
-    '<a href="map.html">页面与状态总览</a><a href="rules.html">待定规则清单</a>' +
+  var bar = '<div class="proto-bar"><span>原型 · 第 2 轮 · 假定今天 ' + TODAY_LABEL + '</span>' +
+    '<a href="map.html">页面与状态总览</a><a href="rules.html">规则清单</a>' +
     (states ? '<span>本页状态：</span><span class="states">' + states + '</span>' : '') + '</div>';
   var head;
   if (opt.admin) {
@@ -38,9 +38,8 @@ function sessionCard(sid, opts) {
     status = '<span class="tag green">可报名</span>';
     actions = '<a class="btn" href="signup.html?s=' + sid + '">报名</a><a href="cancel.html?s=' + sid + '">取消我的报名</a>';
   }
-  var quota = s.phase === 'closed' ? '' :
-    '<div class="row"><b>名额</b>已报 ' + n + ' / ' + s.cap + ' 人' + (n >= s.cap ? '' : '，还剩 <strong>' + left + '</strong> 个') + rule('R5') +
-    '<div class="bar"><i style="width:' + Math.min(100, n / s.cap * 100) + '%"></i></div></div>';
+  /* R5 已定（第 2 轮）：访客只看到“可报名 / 已满”，不显示报名人数和剩余名额 */
+  var quota = '';
   return '<div class="card session"><h3><span>' + s.name + '</span>' + status + '</h3>' +
     '<div class="row"><b>日期</b>' + s.date + '（' + s.week + '）</div>' +
     '<div class="row"><b>时间</b>' + s.time + rule('R4') + '</div>' +
@@ -51,5 +50,5 @@ function sessionCard(sid, opts) {
 function bookBlock(m, big) {
   return '<div class="book"><div class="cover">' + esc(m.book) + '</div><div>' +
     '<p class="title">《' + esc(m.book) + '》</p><p class="author">' + esc(m.author) + ' 著</p>' +
-    (m.intro ? '<p class="muted">' + esc(m.intro) + rule('R10') + '</p>' : '') + '</div></div>';
+    '</div></div>';
 }

@@ -96,3 +96,14 @@ footer { text-align: center; color: #999; font-size: 13px; padding: 20px; }
   header.site nav { order: 3; width: 100%; flex: none; }
   h1 { font-size: 20px; }
 }
+.hero { background: linear-gradient(135deg, #5b3410, #a0612a); color: #fff; border-radius: 12px; padding: 20px 22px; margin: 8px 0 20px; box-shadow: 0 4px 14px rgba(91,52,16,.25); }
+.hero .k { font-size: 14px; opacity: .85; letter-spacing: 1px; }
+.hero .when { font-size: 26px; font-weight: 700; margin: 6px 0 2px; }
+.hero .where { font-size: 16px; margin: 2px 0; }
+.hero .bk { font-size: 14px; opacity: .9; margin-top: 4px; }
+.hero .go { margin-top: 14px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.hero .btn { background: #fff; color: #5b3410; border-color: #fff; font-size: 17px; padding: 9px 28px; font-weight: 700; }
+.hero .btn.disabled { background: rgba(255,255,255,.35); border-color: transparent; color: #fff; }
+.hero a { color: #ffe2b8; }
+.hero.none { background: #fff; color: #444; border: 1px dashed #c9b79c; box-shadow: none; }
+@media (max-width: 640px) { .hero .when { font-size: 21px; } .hero .btn { width: 100%; text-align: center; } }

@@ -9,7 +9,7 @@ renderChrome({ admin: true, nav: isNew ? 'new' : 'admin', states: [
   ['新增月份', 'admin-month.html?new=1'], ['修改本月（两场）', 'admin-month.html?m=2026-12'], ['填写有误', 'admin-month.html?m=2026-12&state=invalid'],
   ['上限改得比已报名少', 'admin-month.html?m=2026-12&state=lowcap'], ['修改草稿月份', 'admin-month.html?m=2027-02']] });
 var main = document.getElementById('main');
-var m = isNew ? { label: '', book: '', author: '', intro: '', status: 'draft', sessions: [] } : monthById(mid);
+var m = isNew ? { label: '', book: '', author: '', status: 'draft', sessions: [] } : monthById(mid);
 var sess = isNew ? [{ id: '', date: '', time: '', place: '', cap: '' }] : m.sessions.map(function (k) { return SESSIONS[k]; });
 function iso(d) { var r = /(\d+)年(\d+)月(\d+)日/.exec(d || ''); return r ? r[1] + '-' + ('0' + r[2]).slice(-2) + '-' + ('0' + r[3]).slice(-2) : ''; }
 function t1(t, i) { return t ? t.split('–')[i] : ''; }
@@ -37,7 +37,7 @@ function render() {
     (isNew ? '<div class="hint">每个月只有一本共读书目</div>' : '') + '</div>' +
     '<div class="field' + (errs.book ? ' err' : '') + '"><label>书名 *</label><input type="text" maxlength="60" value="' + (errs.book ? '' : esc(m.book)) + '"><div class="errmsg">' + (errs.book || '') + '</div></div>' +
     '<div class="field"><label>作者 *</label><input type="text" maxlength="60" value="' + esc(m.author === '—' ? '' : m.author) + '"></div>' +
-    '<div class="field"><label>简介（选填）' + rule('R10') + '</label><textarea rows="3" maxlength="300">' + esc(m.intro) + '</textarea></div></div>' +
+    '<p class="hint">书目只填书名和作者。</p></div>' +
     '<div class="card"><h2 style="margin-top:0">线下讨论场次</h2><p class="muted">一般每月一场，也可以添加多场；报名、上限和到场按场分别计算。</p>' +
     '<div id="ss">' + sess.map(sessBlock).join('') + '</div><a href="#" id="add" class="btn ghost small">＋ 添加一场</a></div>' +
     '<div class="card"><h2 style="margin-top:0">发布' + rule('R11') + '</h2>' +

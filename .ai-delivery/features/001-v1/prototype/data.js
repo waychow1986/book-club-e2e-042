@@ -3,11 +3,11 @@ var TODAY_LABEL = '2026年12月5日（周六）';
 var CURRENT_MONTH = '2026-12';
 
 var MONTHS = [
-  { id: '2027-01', label: '2027年1月', book: '人类简史', author: '尤瓦尔·赫拉利', intro: '从认知革命、农业革命到科学革命，重新看人类走过的路。', status: 'published', sessions: ['jan1'] },
-  { id: '2026-12', label: '2026年12月', book: '额尔古纳河右岸', author: '迟子建', intro: '一位鄂温克族老人讲述百年间部族的生息与变迁。', status: 'published', sessions: ['s1', 's2'] },
-  { id: '2026-11', label: '2026年11月', book: '百年孤独', author: '加西亚·马尔克斯', intro: '布恩迪亚家族七代人的传奇与马孔多小镇的兴衰。', status: 'published', sessions: ['nov1'] },
-  { id: '2026-10', label: '2026年10月', book: '活着', author: '余华', intro: '福贵一生的起落，讲人如何承受命运。', status: 'published', sessions: ['oct1'] },
-  { id: '2027-02', label: '2027年2月', book: '（草稿）待定书目', author: '—', intro: '', status: 'draft', sessions: [] }
+  { id: '2027-01', label: '2027年1月', book: '人类简史', author: '尤瓦尔·赫拉利', status: 'published', sessions: ['jan1'] },
+  { id: '2026-12', label: '2026年12月', book: '额尔古纳河右岸', author: '迟子建', status: 'published', sessions: ['s1', 's2'] },
+  { id: '2026-11', label: '2026年11月', book: '百年孤独', author: '加西亚·马尔克斯', status: 'published', sessions: ['nov1'] },
+  { id: '2026-10', label: '2026年10月', book: '活着', author: '余华', status: 'published', sessions: ['oct1'] },
+  { id: '2027-02', label: '2027年2月', book: '（草稿）待定书目', author: '—', status: 'draft', sessions: [] }
 ];
 
 /* phase: open 可报名 / full 已满 / closed 已开始或已结束（报名截止） */
@@ -59,4 +59,6 @@ function monthById(id) { return MONTHS.filter(function (m) { return m.id === id;
 function qs(name) { var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search); return m ? decodeURIComponent(m[1]) : null; }
 function maskPhone(p) { return p ? p.slice(0, 3) + '****' + p.slice(7) : ''; }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function rule(id) { return ' <a class="tbd" href="rules.html#' + id + '" title="待定规则，点击查看">待定 ' + id + '</a>'; }
+/* 第 2 轮：仍待定的规则才在画面上标“待定”；已定规则见 rules.html */
+var PENDING_RULES = ['R18'];
+function rule(id) { if (PENDING_RULES.indexOf(id) < 0) return ''; return ' <a class="tbd" href="rules.html#' + id + '" title="待定规则，点击查看">待定 ' + id + '</a>'; }
