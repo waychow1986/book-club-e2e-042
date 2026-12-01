@@ -1,0 +1,74 @@
+{
+  "m1": {
+    "status": 201,
+    "month": "2350-01",
+    "bookTitle": "往期之书",
+    "monthStatus": "published",
+    "sessions": [
+      {
+        "id": 41,
+        "date": "2350-01-15",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "location": "往期书房",
+        "capacity": 10
+      }
+    ]
+  },
+  "m3": {
+    "status": 201,
+    "month": "2350-03",
+    "bookTitle": "核验共读书",
+    "monthStatus": "published",
+    "sessions": [
+      {
+        "id": 42,
+        "date": "2350-03-13",
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "location": "城市书房 二楼活动室（文化路 88 号）",
+        "capacity": 20
+      },
+      {
+        "id": 43,
+        "date": "2350-03-27",
+        "startTime": "19:00",
+        "endTime": "21:00",
+        "location": "半山咖啡 后院包间",
+        "capacity": 12
+      }
+    ]
+  },
+  "m4": {
+    "status": 201,
+    "month": "2350-04",
+    "bookTitle": "草稿之书",
+    "monthStatus": "draft",
+    "sessions": [
+      {
+        "id": 44,
+        "date": "2350-04-10",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "location": "草稿地点",
+        "capacity": 10
+      }
+    ]
+  },
+  "m5": {
+    "status": 201,
+    "month": "2350-05",
+    "bookTitle": "预告之书",
+    "monthStatus": "published",
+    "sessions": [
+      {
+        "id": 45,
+        "date": "2350-05-10",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "location": "预告地点",
+        "capacity": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "pages": [
+    {
+      "path": "/admin",
+      "finalUrl": "/admin/login?reason=auth&next=%2Fadmin",
+      "text": "共读社 · 组织者后台\n组织者登录\n报名名单、到场记录和书目管理只有组织者能查看，请先以组织者身份登录。\n用户名\n密码\n登录\n\n组织者账号由网站开通时设好，不开放注册；忘记密码请联系其他组织者或网站管理员。\n\n不是组织者？返回首页",
+      "apiCalls": [],
+      "responsesContainingPersonalData": []
+    },
+    {
+      "path": "/admin/session?id=54",
+      "finalUrl": "/admin/login?reason=auth&next=%2Fadmin%2Fsession%3Fid%3D54",
+      "text": "共读社 · 组织者后台\n组织者登录\n报名名单、到场记录和书目管理只有组织者能查看，请先以组织者身份登录。\n用户名\n密码\n登录\n\n组织者账号由网站开通时设好，不开放注册；忘记密码请联系其他组织者或网站管理员。\n\n不是组织者？返回首页",
+      "apiCalls": [],
+      "responsesContainingPersonalData": []
+    },
+    {
+      "path": "/admin/month?m=2354-03",
+      "finalUrl": "/admin/login?reason=auth&next=%2Fadmin%2Fmonth%3Fm%3D2354-03",
+      "text": "共读社 · 组织者后台\n组织者登录\n报名名单、到场记录和书目管理只有组织者能查看，请先以组织者身份登录。\n用户名\n密码\n登录\n\n组织者账号由网站开通时设好，不开放注册；忘记密码请联系其他组织者或网站管理员。\n\n不是组织者？返回首页",
+      "apiCalls": [],
+      "responsesContainingPersonalData": []
+    },
+    {
+      "path": "/admin/month?new=1",
+      "finalUrl": "/admin/login?reason=auth&next=%2Fadmin%2Fmonth%3Fnew%3D1",
+      "text": "共读社 · 组织者后台\n组织者登录\n报名名单、到场记录和书目管理只有组织者能查看，请先以组织者身份登录。\n用户名\n密码\n登录\n\n组织者账号由网站开通时设好，不开放注册；忘记密码请联系其他组织者或网站管理员。\n\n不是组织者？返回首页",
+      "apiCalls": [],
+      "responsesContainingPersonalData": []
+    }
+  ],
+  "api": [
+    {
+      "who": "no-cookie",
+      "m": "GET",
+      "u": "/api/admin/me",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "no-cookie",
+      "m": "GET",
+      "u": "/api/admin/months",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "no-cookie",
+      "m": "GET",
+      "u": "/api/admin/months/2354-03",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "no-cookie",
+      "m": "GET",
+      "u": "/api/admin/sessions/54/roster",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "no-cookie",
+      "m": "POST",
+      "u": "/api/admin/months",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "no-cookie",
+      "m": "PUT",
+      "u": "/api/admin/months/2354-03",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "no-cookie",
+      "m": "PUT",
+      "u": "/api/admin/registrations/56/attendance",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "no-cookie",
+      "m": "POST",
+      "u": "/api/admin/sessions/54/walkins",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "no-cookie",
+      "m": "DELETE",
+      "u": "/api/admin/walkins/5",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "no-cookie",
+      "m": "POST",
+      "u": "/api/admin/logout",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "forged-cookie",
+      "m": "GET",
+      "u": "/api/admin/me",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "forged-cookie",
+      "m": "GET",
+      "u": "/api/admin/months",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "forged-cookie",
+      "m": "GET",
+      "u": "/api/admin/months/2354-03",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "forged-cookie",
+      "m": "GET",
+      "u": "/api/admin/sessions/54/roster",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "forged-cookie",
+      "m": "POST",
+      "u": "/api/admin/months",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "forged-cookie",
+      "m": "PUT",
+      "u": "/api/admin/months/2354-03",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "forged-cookie",
+      "m": "PUT",
+      "u": "/api/admin/registrations/56/attendance",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "forged-cookie",
+      "m": "POST",
+      "u": "/api/admin/sessions/54/walkins",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "forged-cookie",
+      "m": "DELETE",
+      "u": "/api/admin/walkins/5",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    },
+    {
+      "who": "forged-cookie",
+      "m": "POST",
+      "u": "/api/admin/logout",
+      "status": 401,
+      "body": "{\"error\":\"请先以组织者身份登录\",\"code\":\"UNAUTHENTICATED\"}"
+    }
+  ],
+  "dataUnchanged": true,
+  "month2354_09": 404,
+  "visitorScan": [
+    {
+      "u": "/api/home",
+      "status": 200,
+      "hasPhoneOrName": false
+    },
+    {
+      "u": "/api/months",
+      "status": 200,
+      "hasPhoneOrName": false
+    },
+    {
+      "u": "/api/months/2354-03",
+      "status": 200,
+      "hasPhoneOrName": false
+    },
+    {
+      "u": "/api/sessions/54",
+      "status": 200,
+      "hasPhoneOrName": false
+    },
+    {
+      "u": "/api/cancellable-sessions",
+      "status": 200,
+      "hasPhoneOrName": false
+    }
+  ],
+  "visitorPagesLeak": [],
+  "loginPageText": "共读社 · 组织者后台\n组织者登录\n用户名\n密码\n登录\n\n组织者账号由网站开通时设好，不开放注册；忘记密码请联系其他组织者或网站管理员。\n\n不是组织者？返回首页",
+  "wrongPw": [
+    "用户名或密码不正确，请重新输入。"
+  ],
+  "emptyUser": [
+    "用户名或密码不正确，请重新输入。"
+  ],
+  "unknownUser": [
+    "用户名或密码不正确，请重新输入。"
+  ],
+  "registerLinks": 0,
+  "cookieFlags": {
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "Lax"
+  },
+  "afterLogoutUrl": "/admin/login?reason=logout",
+  "afterLogoutText": "共读社 · 组织者后台\n组织者登录\n你已退出登录。\n用户名\n密码\n登录\n\n组织者账号由网站开通时设好，不开放注册；忘记密码请联系其他组织者或网站管理员。\n\n不是组织者？返回首页",
+  "afterLogoutAdminUrl": "/admin/login?reason=auth&next=%2Fadmin%2Fsession%3Fid%3D54",
+  "oldCookieRoster": 401
+}

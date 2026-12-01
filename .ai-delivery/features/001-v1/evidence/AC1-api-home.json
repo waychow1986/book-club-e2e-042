@@ -1,0 +1,66 @@
+{
+  "currentMonth": "2350-03",
+  "next": {
+    "id": 42,
+    "month": "2350-03",
+    "index": 1,
+    "date": "2350-03-13",
+    "startTime": "14:00",
+    "endTime": "16:30",
+    "startsAt": "2350-03-13T14:00:00+08:00",
+    "endsAt": "2350-03-13T16:30:00+08:00",
+    "location": "城市书房 二楼活动室（文化路 88 号）",
+    "status": "open",
+    "bookTitle": "核验共读书",
+    "bookAuthor": "核验作者",
+    "alternative": null
+  },
+  "current": {
+    "month": "2350-03",
+    "bookTitle": "核验共读书",
+    "bookAuthor": "核验作者",
+    "period": "current",
+    "sessions": [
+      {
+        "id": 42,
+        "month": "2350-03",
+        "index": 1,
+        "date": "2350-03-13",
+        "startTime": "14:00",
+        "endTime": "16:30",
+        "startsAt": "2350-03-13T14:00:00+08:00",
+        "endsAt": "2350-03-13T16:30:00+08:00",
+        "location": "城市书房 二楼活动室（文化路 88 号）",
+        "status": "open"
+      },
+      {
+        "id": 43,
+        "month": "2350-03",
+        "index": 2,
+        "date": "2350-03-27",
+        "startTime": "19:00",
+        "endTime": "21:00",
+        "startsAt": "2350-03-27T19:00:00+08:00",
+        "endsAt": "2350-03-27T21:00:00+08:00",
+        "location": "半山咖啡 后院包间",
+        "status": "open"
+      }
+    ]
+  },
+  "others": [
+    {
+      "month": "2350-05",
+      "bookTitle": "预告之书",
+      "bookAuthor": "预告作者",
+      "period": "upcoming",
+      "sessionCount": 1
+    },
+    {
+      "month": "2350-01",
+      "bookTitle": "往期之书",
+      "bookAuthor": "往期作者",
+      "period": "past",
+      "sessionCount": 1
+    }
+  ]
+}

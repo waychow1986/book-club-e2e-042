@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "web",
+      "description": "读书会网站：访客页面、组织者后台与 JSON 接口（Node.js 22 + Fastify），数据存依赖 db。",
+      "build": {
+        "context": ".",
+        "file": "Dockerfile"
+      },
+      "port": 8080,
+      "healthPath": "/healthz",
+      "exposed": true
+    }
+  ],
+  "operations": {
+    "errorLogRules": [
+      {
+        "name": "app-error-log",
+        "kind": "structured",
+        "field": "level",
+        "values": [
+          "error",
+          "fatal"
+        ],
+        "messageField": "msg",
+        "severity": "high"
+      },
+      {
+        "name": "db-unavailable",
+        "kind": "structured",
+        "field": "code",
+        "values": [
+          "DB_UNAVAILABLE"
+        ],
+        "messageField": "msg",
+        "severity": "medium",
+        "threshold": {
+          "windowMinutes": 5,
+          "count": 3
+        }
+      }
+    ]
+  },
+  "testIdentities": [
+    {
+      "name": "E2E_ORGANIZER_USERNAME",
+      "purpose": "端到端用例、冒烟与独立核验登录组织者后台用的测试组织者用户名（需包含在应用机密 ORGANIZER_ACCOUNTS 的 test 值中）"
+    },
+    {
+      "name": "E2E_ORGANIZER_PASSWORD",
+      "purpose": "上述测试组织者的口令"
+    }
+  ]
+}

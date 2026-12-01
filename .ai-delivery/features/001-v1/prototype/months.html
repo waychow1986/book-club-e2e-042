@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共读社 · 全部月份</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="chrome"></div><main id="main"></main>
+<script src="data.js"></script><script src="chrome.js"></script>
+<script>
+renderChrome({ nav: 'months' });
+var list = MONTHS.filter(function (m) { return m.status === 'published'; });
+document.getElementById('main').innerHTML = '<h1>全部月份' + rule('R17') + '</h1>' +
+  '<p class="muted">按月份从新到旧排列；只显示组织者已发布的月份' + rule('R11') + '。</p>' +
+  '<div class="card"><ul class="month-list">' + list.map(function (m) {
+    var tag = m.id === CURRENT_MONTH ? '<span class="tag cur">本月</span>' : (m.id > CURRENT_MONTH ? '<span class="tag blue">预告</span>' : '<span class="tag gray">往期</span>');
+    return '<li><span class="ml">' + m.label + '</span><span class="mb">《' + esc(m.book) + '》 ' + esc(m.author) + ' ' + tag +
+      '<br><span class="muted">' + m.sessions.length + ' 场线下讨论</span></span><a class="btn ghost small" href="month.html?m=' + m.id + '">查看</a></li>';
+  }).join('') + '</ul></div>';
+</script></body></html>

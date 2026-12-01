@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组织者后台 · 名单与到场</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="chrome"></div><main id="main"></main><div id="toast"></div>
+<script src="data.js"></script><script src="chrome.js"></script>
+<script>
+var sid = qs('s') || 's1', tab = qs('tab') || 'all';
+SESSIONS.empty = { id: 'empty', month: '2027-01', name: '第 2 场（示例）', date: '2027年1月24日', week: '周日', time: '19:00–21:00', place: '半山咖啡 后院包间（青年路 12 号）', cap: 15, phase: 'open' };
+renderChrome({ admin: true, nav: 'admin', states: [
+  ['讨论当天前（12 人报名）', 'admin-session.html?s=s1'], ['已报满', 'admin-session.html?s=s2'], ['当天已记录到场（含补记）', 'admin-session.html?s=nov1'],
+  ['只看到场名单', 'admin-session.html?s=nov1&tab=att'], ['报了名没来', 'admin-session.html?s=nov1&tab=absent'],
+  ['人数很多（52 人）', 'admin-session.html?s=jan1'], ['还没人报名', 'admin-session.html?s=empty'], ['未登录直接打开', 'login.html?state=noauth']] });
+var s = SESSIONS[sid], m = monthById(s.month), list = REGISTRATIONS[sid], kw = '';
+var main = document.getElementById('main');
+
+function render() {
+  var regs = list.filter(function (p) { return !p.walkin; }), walk = list.filter(function (p) { return p.walkin; });
+  var regAtt = regs.filter(function (p) { return p.attended; }).length, att = regAtt + walk.length;
+  var rows = list.map(function (p, i) { p._i = i; return p; }).filter(function (p) {
+    if (tab === 'att' && !p.attended) return false;
+    if (tab === 'absent' && (p.attended || p.walkin)) return false;
+    if (kw && p.name.indexOf(kw) < 0 && p.phone.indexOf(kw) < 0) return false;
+    return true;
+  });
+  var t = function (k, l, c) { return '<a href="#" data-tab="' + k + '" class="' + (tab === k ? 'on' : '') + '">' + l + '（' + c + '）</a>'; };
+  var table;
+  if (!list.length) {
+    table = '<div class="empty"><div style="font-size:36px">📝</div><p><strong>这一场还没有人报名</strong></p><p class="muted">有人报名后会出现在这里。讨论当天没报名直接来的人，可以用下面的“补记到场”记下。</p></div>';
+  } else if (!rows.length) {
+    table = '<div class="empty">' + (kw ? '没有找到包含“' + esc(kw) + '”的人' : (tab === 'absent' ? '报名的人都到场了 🎉' : '还没有勾选任何人到场')) + '</div>';
+  } else {
+    table = '<table><tr><th style="width:70px">到场</th><th>#</th><th>姓名</th><th>手机号</th><th>报名时间' + rule('R15') + '</th><th>状态</th><th></th></tr>' +
+      rows.map(function (p, j) {
+        var stt = p.walkin ? '<span class="tag orange">未报名到场</span>' : (p.attended ? '<span class="tag green">已到场</span>' : '<span class="tag gray">未到场</span>');
+        return '<tr class="' + (p.walkin ? 'walkin' : (p.attended ? '' : 'absent')) + '"><td><input type="checkbox" data-i="' + p._i + '"' + (p.attended ? ' checked' : '') + (p.walkin ? ' disabled title="补记的人默认到场"' : '') + ' style="width:20px;height:20px"></td>' +
+          '<td>' + (j + 1) + '</td><td>' + esc(p.name) + '</td><td>' + (p.phone || '<span class="muted">未填</span>') + '</td><td>' + p.at + '</td><td>' + stt + '</td>' +
+          '<td>' + (p.walkin ? '<a href="#" data-del="' + p._i + '" style="color:#b3261e">删除</a>' + rule('R14') : '') + '</td></tr>';
+      }).join('') + '</table>';
+  }
+  main.innerHTML = '<p><a href="admin.html">← 场次与报名</a></p>' +
+    '<h1>' + m.label + '《' + esc(m.book) + '》' + s.name + '</h1>' +
+    '<p class="muted">' + s.date + '（' + s.week + '）' + s.time + ' · ' + esc(s.place) + ' · <a href="admin-month.html?m=' + m.id + '">修改场次</a></p>' +
+    '<div class="stats"><div class="stat"><div class="n">' + regs.length + ' / ' + s.cap + '</div><div class="l">报名 / 人数上限' + (regs.length >= s.cap ? ' · 已满' : '') + '</div></div>' +
+    '<div class="stat"><div class="n">' + att + '</div><div class="l">到场人数</div></div>' +
+    '<div class="stat"><div class="n">' + regAtt + '</div><div class="l">其中报名到场</div></div>' +
+    '<div class="stat"><div class="n">' + walk.length + '</div><div class="l">其中未报名到场</div></div>' +
+    '<div class="stat"><div class="n">' + (regs.length - regAtt) + '</div><div class="l">报了名没来</div></div></div>' +
+    '<div class="notice info" style="font-size:14px">讨论当天对着名单勾选到场即可，勾选会自动保存。可以随时勾选或取消勾选' + rule('R13') + '。报名名单和手机号只有组织者能看到。</div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px"><div class="tabs">' +
+    t('all', '全部', list.length) + t('att', '到场名单', att) + t('absent', '报了名没来', regs.length - regAtt) + '</div>' +
+    '<input id="kw" type="text" placeholder="按姓名或手机号查找" value="' + esc(kw) + '" style="padding:6px 10px;border:1px solid #ccc;border-radius:6px;margin-bottom:6px"></div>' +
+    '<div class="table-wrap">' + table + '</div>' +
+    '<h2>补记到场（没报名直接来的人）</h2><div class="card"><form id="w" novalidate style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start">' +
+    '<div class="field" id="wn"><label>姓名 *</label><input type="text" name="n" maxlength="20" style="width:180px"><div class="errmsg">请填写姓名</div></div>' +
+    '<div class="field"><label>手机号（选填）</label><input type="tel" name="p" maxlength="11" style="width:180px"></div>' +
+    '<div class="field"><label>&nbsp;</label><button class="btn" type="submit">补记到场</button></div></form>' +
+    '<p class="hint">补记的人标为“未报名到场”，计入到场人数，不占报名名额。</p></div>';
+  bind();
+}
+function toast(t) { var el = document.getElementById('toast'); el.innerHTML = '<div class="toast">' + t + '</div>'; setTimeout(function () { el.innerHTML = ''; }, 1800); }
+function bind() {
+  [].forEach.call(document.querySelectorAll('[data-tab]'), function (a) { a.onclick = function (e) { e.preventDefault(); tab = a.dataset.tab; render(); }; });
+  [].forEach.call(document.querySelectorAll('[data-i]'), function (c) { c.onchange = function () { var p = list[c.dataset.i]; p.attended = c.checked; render(); toast((c.checked ? '已记为到场：' : '已取消到场：') + p.name); }; });
+  [].forEach.call(document.querySelectorAll('[data-del]'), function (a) { a.onclick = function (e) { e.preventDefault(); var p = list[a.dataset.del]; if (confirm('删除补记的“' + p.name + '”？')) { list.splice(a.dataset.del, 1); render(); } }; });
+  var k = document.getElementById('kw'); k.oninput = function () { kw = k.value.trim(); render(); var k2 = document.getElementById('kw'); k2.focus(); k2.setSelectionRange(kw.length, kw.length); };
+  document.getElementById('w').onsubmit = function (e) {
+    e.preventDefault(); var n = this.n.value.trim();
+    if (!n) { document.getElementById('wn').className = 'field err'; return; }
+    list.push({ name: n, phone: this.p.value.trim(), at: '当天补记', attended: true, walkin: true }); render(); toast('已补记到场：' + n);
+  };
+}
+render();
+</script></body></html>

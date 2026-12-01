@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组织者后台 · 场次与报名</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="chrome"></div><main id="main"></main>
+<script src="data.js"></script><script src="chrome.js"></script>
+<script>
+var state = qs('state');
+renderChrome({ admin: true, nav: 'admin', states: [['正常', 'admin.html'], ['刚保存', 'admin.html?state=saved'], ['还没有任何月份', 'admin.html?state=empty']] });
+var main = document.getElementById('main');
+if (state === 'empty') {
+  main.innerHTML = '<h1>场次与报名</h1><div class="card empty"><div style="font-size:40px">🗓️</div><p><strong>还没有发布任何月份的书目</strong></p>' +
+    '<p class="muted">先新增一个月份，填写书目和线下讨论场次。</p><p><a class="btn" href="admin-month.html?new=1">新增月份</a></p></div>';
+} else {
+  var html = (state === 'saved' ? '<div class="notice ok">已保存 2026年12月 的书目和场次，访客页面已显示最新内容。<a href="index.html">去看看</a></div>' : '') +
+    '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap"><h1>场次与报名</h1><a class="btn" href="admin-month.html?new=1">＋ 新增月份</a></div>';
+  MONTHS.forEach(function (m) {
+    var st = m.status === 'draft' ? '<span class="tag orange">草稿 · 访客看不到</span>' + rule('R11') :
+      (m.id === CURRENT_MONTH ? '<span class="tag cur">本月</span>' : (m.id > CURRENT_MONTH ? '<span class="tag blue">已发布</span>' : '<span class="tag gray">往期</span>'));
+    html += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+      '<div><strong>' + m.label + '</strong> · 《' + esc(m.book) + '》' + esc(m.author) + ' ' + st + '</div>' +
+      '<a class="btn ghost small" href="admin-month.html?m=' + m.id + '">编辑书目与场次</a></div>';
+    if (!m.sessions.length) { html += '<p class="muted">还没有添加讨论场次。</p></div>'; return; }
+    html += '<div style="overflow-x:auto;margin-top:10px"><table><tr><th>场次</th><th>日期时间</th><th>地点</th><th>报名 / 上限</th><th>到场</th><th></th></tr>' +
+      m.sessions.map(function (k) {
+        var s = SESSIONS[k], r = REGISTRATIONS[k], n = regCount(k), att = r.filter(function (p) { return p.attended; }).length;
+        var full = n >= s.cap ? ' <span class="tag red">已满</span>' : '';
+        return '<tr><td>' + s.name + '</td><td>' + s.date + '（' + s.week + '）<br>' + s.time + '</td><td>' + esc(s.place) + '</td>' +
+          '<td>' + n + ' / ' + s.cap + full + '</td><td>' + (s.phase === 'closed' ? att + ' 人' : '<span class="muted">未开始</span>') + '</td>' +
+          '<td><a href="admin-session.html?s=' + k + '">名单与到场 →</a></td></tr>';
+      }).join('') + '</table></div></div>';
+  });
+  main.innerHTML = html;
+}
+</script></body></html>

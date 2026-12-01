@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共读社 · 组织者登录</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="chrome"></div><main id="main" style="max-width:460px"></main>
+<script src="data.js"></script><script src="chrome.js"></script>
+<script>
+var state = qs('state') || 'form';
+renderChrome({ admin: true, noauth: true, states: [['登录', 'login.html'], ['用户名或密码错误', 'login.html?state=error'],
+  ['未登录打开后台被拦下', 'login.html?state=noauth'], ['已退出', 'login.html?state=loggedout']] });
+var main = document.getElementById('main');
+function render(st) {
+  var msg = { error: '<div class="notice bad">用户名或密码不正确，请重新输入。</div>',
+    noauth: '<div class="notice warn">报名名单、到场记录和书目管理只有组织者能查看，请先登录。</div>',
+    loggedout: '<div class="notice info">你已退出登录。</div>' }[st] || '';
+  main.innerHTML = '<h1>组织者登录</h1>' + msg + '<div class="card"><form id="f" novalidate>' +
+    '<div class="field"><label>用户名</label><input type="text" name="u" autocomplete="username"></div>' +
+    '<div class="field"><label>密码</label><input type="password" name="p" autocomplete="current-password"></div>' +
+    '<button class="btn" type="submit">登录</button></form>' +
+    '<p class="hint">组织者账号由网站开通时设好，不开放注册；忘记密码请联系其他组织者或网站管理员。' + rule('R9') + '</p>' +
+    '<p class="hint">演示：任意用户名、密码均可进入；密码填 wrong 会看到错误提示。</p></div>' +
+    '<p class="muted">不是组织者？<a href="index.html">返回本月共读</a></p>';
+  document.getElementById('f').onsubmit = function (e) {
+    e.preventDefault();
+    if (!this.u.value || !this.p.value || this.p.value === 'wrong') return render('error');
+    location.href = 'admin.html';
+  };
+}
+render(state);
+</script></body></html>

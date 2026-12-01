@@ -1,0 +1,136 @@
+{
+  "ids": {
+    "A": 52,
+    "B": 53
+  },
+  "before": {
+    "A": {
+      "registrationCount": 1,
+      "capacity": 1,
+      "attendedCount": 0,
+      "attendedRegisteredCount": 0,
+      "walkinCount": 0,
+      "noShowCount": 1
+    },
+    "publicA": "full"
+  },
+  "options": [
+    "请选择场次",
+    "2353年3月《取消核验书》第 1 场 · 2353-03-10 14:00–16:00（周二）",
+    "2353年3月《取消核验书》第 2 场 · 2353-03-12 14:00–16:00（周四）"
+  ],
+  "Q": {
+    "dialog": "确定取消报名吗？\n\n2353年3月《取消核验书》第 1 场 · 2353-03-10 14:00–16:00（周二）\n\n手机号 138****1234。取消后名额会让给别人；如果这一场报满了，可能无法再报回来。\n\n再想想\n确定取消",
+    "result": "☑️\n已处理取消申请\n\n如果你用这个手机号报过这一场，已经为你取消。\n\n《取消核验书》第 1 场\n2353-03-10 14:00–16:00（周二）\n取消地点A\n\n手机号 138****1234\n\n讨论开始前如改变主意，可以重新报名（有名额时）。\n\n返回首页"
+  },
+  "Qnet": [
+    {
+      "status": 200,
+      "headers": {
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "content-security-policy": "default-src 'self'; style-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "content-length": "290",
+        "date": "Mon, 30 Nov 2026 22:03:55 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-frame-options": "DENY"
+      },
+      "body": "{\"outcome\":\"processed\",\"maskedPhone\":\"138****1234\",\"session\":{\"id\":52,\"month\":\"2353-03\",\"index\":1,\"date\":\"2353-03-10\",\"startTime\":\"14:00\",\"endTime\":\"16:00\",\"startsAt\":\"2353-03-10T14:00:00+08:00\",\"endsAt\":\"2353-03-10T16:00:00+08:00\",\"location\":\"取消地点A\",\"bookTitle\":\"取消核验书\"}}"
+    }
+  ],
+  "afterQ": {
+    "A": {
+      "registrationCount": 1,
+      "capacity": 1,
+      "attendedCount": 0,
+      "attendedRegisteredCount": 0,
+      "walkinCount": 0,
+      "noShowCount": 1
+    },
+    "publicA": "full"
+  },
+  "Pthink": {
+    "dialog": "确定取消报名吗？\n\n2353年3月《取消核验书》第 1 场 · 2353-03-10 14:00–16:00（周二）\n\n手机号 138****1234。取消后名额会让给别人；如果这一场报满了，可能无法再报回来。\n\n再想想\n确定取消"
+  },
+  "PthinkNet": 0,
+  "afterThink": {
+    "registrationCount": 1,
+    "capacity": 1,
+    "attendedCount": 0,
+    "attendedRegisteredCount": 0,
+    "walkinCount": 0,
+    "noShowCount": 1
+  },
+  "P": {
+    "dialog": "确定取消报名吗？\n\n2353年3月《取消核验书》第 1 场 · 2353-03-10 14:00–16:00（周二）\n\n手机号 138****1234。取消后名额会让给别人；如果这一场报满了，可能无法再报回来。\n\n再想想\n确定取消",
+    "result": "☑️\n已处理取消申请\n\n如果你用这个手机号报过这一场，已经为你取消。\n\n《取消核验书》第 1 场\n2353-03-10 14:00–16:00（周二）\n取消地点A\n\n手机号 138****1234\n\n讨论开始前如改变主意，可以重新报名（有名额时）。\n\n返回首页"
+  },
+  "Pnet": [
+    {
+      "status": 200,
+      "headers": {
+        "referrer-policy": "same-origin",
+        "x-content-type-options": "nosniff",
+        "content-security-policy": "default-src 'self'; style-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+        "content-length": "290",
+        "date": "Mon, 30 Nov 2026 22:03:57 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-frame-options": "DENY"
+      },
+      "body": "{\"outcome\":\"processed\",\"maskedPhone\":\"138****1234\",\"session\":{\"id\":52,\"month\":\"2353-03\",\"index\":1,\"date\":\"2353-03-10\",\"startTime\":\"14:00\",\"endTime\":\"16:00\",\"startsAt\":\"2353-03-10T14:00:00+08:00\",\"endsAt\":\"2353-03-10T16:00:00+08:00\",\"location\":\"取消地点A\",\"bookTitle\":\"取消核验书\"}}"
+    }
+  ],
+  "afterP": {
+    "A": {
+      "registrationCount": 0,
+      "capacity": 1,
+      "attendedCount": 0,
+      "attendedRegisteredCount": 0,
+      "walkinCount": 0,
+      "noShowCount": 0
+    },
+    "entries": 0,
+    "publicA": "open"
+  },
+  "dialogEqual": true,
+  "resultEqual": true,
+  "bodyEqual": true,
+  "cardA": "第 1 场\n可报名\n时间2353-03-10 14:00–16:00（周二）\n地点取消地点A\n报名\n取消我的报名",
+  "reRegister": 201,
+  "invalid": {
+    "dialogVisible": false,
+    "text": "📖 共读社\n本月共读\n全部月份\n取消报名\n组织者登录\n取消报名\n\n输入报名时填写的手机号即可取消，讨论开始后不能再取消。\n\n要取消哪一场 *\n请选择场次\n2353年3月《取消核验书》第 1 场 · 2353-03-10 14:00–16:00（周二）\n2353年3月《取消核验书》第 2 场 · 2353-03-12 14:00–16:00（周四）\n请选择场次\n只列出还没开始的场次\n报名时填写的手机号 *\n请填写有效的 11 位手机号码\n取消报名\n共读社 · 每月一本书，线下见"
+  },
+  "cancel1359": {
+    "status": 200,
+    "body": {
+      "outcome": "processed",
+      "maskedPhone": "137****2222",
+      "session": {
+        "id": 53,
+        "month": "2353-03",
+        "index": 2,
+        "date": "2353-03-12",
+        "startTime": "14:00",
+        "endTime": "16:00",
+        "startsAt": "2353-03-12T14:00:00+08:00",
+        "endsAt": "2353-03-12T16:00:00+08:00",
+        "location": "截止地点B",
+        "bookTitle": "取消核验书"
+      }
+    }
+  },
+  "afterCancel1359": 0,
+  "reRegB": 1,
+  "cancel1400": {
+    "status": 409,
+    "body": {
+      "error": "讨论已开始，不能再取消",
+      "code": "SESSION_STARTED"
+    }
+  },
+  "afterCancel1400": 1,
+  "cancellableAt1400": [],
+  "afterStartCancelText": "📖 共读社\n本月共读\n全部月份\n取消报名\n组织者登录\n取消报名\n2353年3月《取消核验书》第 2 场 · 2353-03-12 14:00–16:00（周四）：这场讨论已经开始，不能再取消报名。\n\n目前没有可以取消的场次。\n\n只能取消还没开始的场次。\n\n共读社 · 每月一本书，线下见",
+  "afterStartCardB": "第 2 场\n已结束\n时间2353-03-12 14:00–16:00（周四）\n地点截止地点B\n讨论已开始或已结束，报名和取消均已截止"
+}

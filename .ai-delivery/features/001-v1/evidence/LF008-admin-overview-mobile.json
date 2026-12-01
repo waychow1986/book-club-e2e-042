@@ -1,0 +1,31 @@
+{
+  "containers": [
+    {
+      "tag": "TABLE",
+      "cls": "",
+      "sw": 640,
+      "cw": 640,
+      "ox": "visible"
+    },
+    {
+      "tag": "DIV",
+      "cls": "admin-table",
+      "sw": 640,
+      "cw": 324,
+      "ox": "auto"
+    }
+  ],
+  "linkBoxBefore": {
+    "x": 629.078125,
+    "y": 357.8125,
+    "width": 28,
+    "height": 16
+  },
+  "linkBoxAfterScroll": {
+    "x": 313.078125,
+    "y": 357.8125,
+    "width": 28,
+    "height": 16
+  },
+  "clickedTo": "/admin/session?id=54"
+}

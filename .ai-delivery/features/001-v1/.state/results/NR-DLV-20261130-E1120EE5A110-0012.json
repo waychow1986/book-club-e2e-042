@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "按已确认意图第 3 版与已批准原型第 3 轮（R1–R18 均已定）写出读书会网站产品规格：38 条功能需求、10 条业务规则、AC1–AC12 覆盖表、8 个观感检查点、假设与范围外边界，无需新的人决定事项。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/001-v1/spec.md"]
+}

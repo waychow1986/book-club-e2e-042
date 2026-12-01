@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共读社 · 本月共读</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="chrome"></div><main id="main"></main>
+<footer>共读社 · 每月一本书，线下见</footer>
+<script src="data.js"></script><script src="chrome.js"></script>
+<script>
+renderChrome({ nav: 'index', states: [['正常（下一场可报名）', 'index.html'], ['下一场已满', 'index.html?state=nextfull'],
+  ['下一场在下个月（本月书目尚未发布）', 'index.html?state=unpublished'], ['近期没有安排讨论', 'index.html?state=none']] });
+var main = document.getElementById('main'), st = qs('state');
+/* 第 2 轮新增：首页醒目的“下一场讨论” = 开始时间离现在最近、还没开始的那一场 */
+function nextHero(sid, forceFull) {
+  if (!sid) return '<div class="hero none"><div class="k">下一场讨论</div><p style="margin:8px 0 0"><strong>近期还没有安排线下讨论</strong>' + rule('R18') + '</p>' +
+    '<p class="muted" style="margin:4px 0 0">组织者发布新场次后会显示在这里。</p></div>';
+  var s = SESSIONS[sid], m = monthById(s.month), full = forceFull || regCount(sid) >= s.cap;
+  var others = Object.keys(SESSIONS).filter(function (k) { return k !== sid && SESSIONS[k].phase === 'open' && regCount(k) < SESSIONS[k].cap; });
+  return '<div class="hero"><div class="k">下一场讨论' + rule('R18') + '</div>' +
+    '<div class="when">' + s.date + '（' + s.week + '）' + s.time + '</div>' +
+    '<div class="where">📍 ' + esc(s.place) + '</div>' +
+    '<div class="bk">共读《' + esc(m.book) + '》· ' + esc(m.author) + ' · ' + m.label + s.name + '</div>' +
+    '<div class="go">' + (full ? '<a class="btn disabled">已满</a><span>这一场已报满，不设候补' +
+        (others.length ? '，可以看看 <a href="signup.html?s=' + others[0] + '">' + SESSIONS[others[0]].date + ' 那一场</a>' : '') + '</span>'
+      : '<a class="btn" href="signup.html?s=' + sid + '">立即报名</a><a href="cancel.html?s=' + sid + '">取消我的报名</a>') + '</div></div>';
+}
+if (st === 'none') {
+  main.innerHTML = nextHero(null) + '<h1>2026年12月 共读</h1><div class="card">' + bookBlock(monthById(CURRENT_MONTH)) + '</div>' +
+    '<p class="muted">（示例：本月场次都已结束，后续月份还没发布。）</p><p><a href="months.html">全部月份 →</a></p>';
+} else if (st === 'unpublished') {
+  main.innerHTML = nextHero('jan1') + '<h1>2026年12月 共读</h1>' +
+    '<div class="card empty"><div style="font-size:40px">📚</div><p><strong>本月书目还没有发布</strong>' + rule('R3') + '</p>' +
+    '<p class="muted">组织者发布后会在这里显示。可以先看看其他月份：</p>' +
+    '<p><a class="btn ghost" href="month.html?m=2027-01">2027年1月《人类简史》</a> <a class="btn ghost" href="month.html?m=2026-11">2026年11月《百年孤独》</a></p></div>';
+} else {
+  var m = monthById(CURRENT_MONTH);
+  main.innerHTML = nextHero('s1', st === 'nextfull') + '<h1>' + m.label + ' 共读 <span class="tag cur">本月</span>' + rule('R3') + '</h1>' +
+    '<div class="card">' + bookBlock(m) + '</div>' +
+    '<h2>线下讨论（本月 ' + m.sessions.length + ' 场）</h2>' +
+    '<div class="sessions">' + m.sessions.map(function (s) { return st === 'nextfull' && s === 's1' ? sessionCard(s).replace('tag green">可报名', 'tag red">已满').replace(/<div class="actions">[\s\S]*<\/div><\/div>$/, '<div class="actions"><a class="btn disabled">已满</a><span class="muted">名额已报满，不设候补</span><a href="cancel.html?s=s1">取消我的报名</a></div></div>') : sessionCard(s); }).join('') + '</div>' +
+    '<p class="muted">报名只需填写姓名和手机号，不用注册。讨论开始前可以用报名时的手机号自行取消。</p>' +
+    '<h2>其他月份</h2><div class="card"><ul class="month-list">' +
+    '<li><span class="ml">2027年1月</span><span class="mb">《人类简史》 <span class="tag blue">预告</span></span><a href="month.html?m=2027-01">查看</a></li>' +
+    '<li><span class="ml">2026年11月</span><span class="mb">《百年孤独》 <span class="tag gray">往期</span></span><a href="month.html?m=2026-11">查看</a></li>' +
+    '</ul><p style="margin:10px 0 0"><a href="months.html">全部月份 →</a></p></div>';
+}
+</script></body></html>

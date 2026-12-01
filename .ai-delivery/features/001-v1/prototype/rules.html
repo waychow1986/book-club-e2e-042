@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型 · 规则清单</title><link rel="stylesheet" href="style.css">
+<style>:target{outline:3px solid #e0a24a}</style></head>
+<body><div id="chrome"></div><main>
+<h1>原型里出现、意图没有写的规则（到第 3 轮，全部已定）</h1>
+<p class="muted">所有规则都已由产品负责人决定，原型已照做。</p>
+<table>
+<tr><th>编号</th><th>规则（原型的做法）</th><th>状态</th></tr>
+<tr id="R1"><td>R1</td><td>有效手机号：中国大陆 11 位手机号，以 1 开头、第二位为 3–9。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R2"><td>R2</td><td>姓名：去掉首尾空格后 1–20 个字。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R3"><td>R3</td><td>首页的“本月”按自然月；本月书目还没发布时，提示“尚未发布”并给出其他月份。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R4"><td>R4</td><td>场次有开始时间和结束时间（都必填），“讨论开始”以开始时间为准。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R5"><td>R5</td><td>访客页面只显示“可报名 / 已满”，不显示报名人数和剩余名额。</td><td><span class="tag green">已定</span> 产品负责人：选备选：只显示“可报名 / 已满”，不想让大家看到报名的人少（第 2 轮）</td></tr>
+<tr id="R6"><td>R6</td><td>讨论开始后，访客页面该场显示“已结束”，报名和取消入口都不再出现。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R7"><td>R7</td><td>报名成功页显示手机号时中间 4 位隐藏。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R8"><td>R8</td><td>取消报名：选场次、输入手机号，再弹窗确认一次；手机号不在该场名单时明确提示“没有找到”。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R9"><td>R9</td><td>组织者用“用户名 + 密码”登录；失败统一提示；不开放注册，忘记密码找其他组织者或管理员重置。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R10"><td>R10</td><td>书目只填书名和作者，不要简介，不上传封面图。</td><td><span class="tag green">已定</span> 产品负责人：选备选：只填书名和作者，不要简介（第 2 轮）</td></tr>
+<tr id="R11"><td>R11</td><td>月份有“草稿 / 已发布”两种状态，草稿只有组织者能看到。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R12"><td>R12</td><td>已有人报名的场次不能删除，只能修改；没人报名的场次可以删除。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R13"><td>R13</td><td>到场勾选不限时间，勾选即自动保存。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R14"><td>R14</td><td>补记的未报名到场者可以删除。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R15"><td>R15</td><td>报名名单按报名时间先后排列，显示报名时间；补记的人排最后。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R16"><td>R16</td><td>人数上限为 1–200 的整数。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R17"><td>R17</td><td>“全部月份”列出所有已发布月份，从新到旧，标“本月 / 预告 / 往期”。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 2 轮）</td></tr>
+<tr id="R18"><td>R18</td><td>首页“下一场讨论”取开始时间离现在最近、还没开始的那一场（可以在下个月）；这一场已满时照样显示，标“已满”，并指向一场还能报名的场次；没有未开始的场次时显示“近期还没有安排线下讨论”。</td><td><span class="tag green">已定</span> 产品负责人：按推荐（第 3 轮）</td></tr>
+</table>
+</main>
+<script src="data.js"></script><script src="chrome.js"></script>
+<script>renderChrome({});</script></body></html>

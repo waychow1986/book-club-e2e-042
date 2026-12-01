@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出编码计划：单个 Node.js 22 + Fastify 服务 web（JSON 接口 + 原生静态页面），依赖为平台以容器运行的 PostgreSQL（db），组织者账号经应用机密注入；接口契约与数据模型写到字段级，并写明无障碍定位、只在测试环境开放的测试时钟与清理入口、对应 AC1–AC12 的端到端用例、依赖声明与探测脚本、部署声明（含错误日志规则与测试身份）以及开发者命令。无需决定的事项，三条待验证假设附有后备做法。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/runtime/deployment.json",
+    "docs/dependencies.json",
+    "docs/deployment.json",
+    "deploy/probe/db-probe.sh",
+    ".ai-delivery/features/001-v1/.state/results/NR-DLV-20261130-E1120EE5A110-0016.json"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "ac3Response": [
+    {
+      "status": 201,
+      "body": {
+        "registration": {
+          "name": "核验张三",
+          "maskedPhone": "139****5678",
+          "session": {
+            "id": 46,
+            "month": "2351-03",
+            "index": 1,
+            "date": "2351-03-13",
+            "startTime": "14:00",
+            "endTime": "16:30",
+            "startsAt": "2351-03-13T14:00:00+08:00",
+            "endsAt": "2351-03-13T16:30:00+08:00",
+            "location": "报名地点一",
+            "status": "open",
+            "bookTitle": "报名核验书",
+            "bookAuthor": "报名作者"
+          }
+        }
+      }
+    }
+  ],
+  "ac3Roster": {
+    "session": {
+      "id": 46,
+      "month": "2351-03",
+      "index": 1,
+      "date": "2351-03-13",
+      "startTime": "14:00",
+      "endTime": "16:30",
+      "startsAt": "2351-03-13T14:00:00+08:00",
+      "endsAt": "2351-03-13T16:30:00+08:00",
+      "location": "报名地点一",
+      "status": "open",
+      "capacity": 20,
+      "registrationCount": 1,
+      "full": false,
+      "started": false,
+      "attendedCount": 0,
+      "walkinCount": 0,
+      "bookTitle": "报名核验书",
+      "bookAuthor": "报名作者"
+    },
+    "stats": {
+      "registrationCount": 1,
+      "capacity": 20,
+      "attendedCount": 0,
+      "attendedRegisteredCount": 0,
+      "walkinCount": 0,
+      "noShowCount": 1
+    },
+    "entries": [
+      {
+        "kind": "registration",
+        "id": 31,
+        "name": "核验张三",
+        "phone": "13912345678",
+        "registeredAt": "2351-03-05T10:00:00+08:00",
+        "attended": false
+      }
+    ]
+  },
+  "ac4Response": [
+    {
+      "status": 409,
+      "body": {
+        "error": "该手机号已经报名过这一场",
+        "code": "ALREADY_REGISTERED"
+      }
+    }
+  ],
+  "ac4RosterS1": [
+    {
+      "name": "核验张三",
+      "phone": "13912345678"
+    }
+  ],
+  "ac4OtherSession": [
+    {
+      "status": 201,
+      "body": {
+        "registration": {
+          "name": "核验张三",
+          "maskedPhone": "139****5678",
+          "session": {
+            "id": 47,
+            "month": "2351-03",
+            "index": 2,
+            "date": "2351-03-27",
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "startsAt": "2351-03-27T19:00:00+08:00",
+            "endsAt": "2351-03-27T21:00:00+08:00",
+            "location": "报名地点二",
+            "status": "open",
+            "bookTitle": "报名核验书",
+            "bookAuthor": "报名作者"
+          }
+        }
+      }
+    }
+  ],
+  "ac4RosterS2": [
+    {
+      "name": "核验张三",
+      "phone": "13912345678"
+    }
+  ],
+  "ac4ApiDup": {
+    "status": 409,
+    "body": {
+      "error": "该手机号已经报名过这一场",
+      "code": "ALREADY_REGISTERED"
+    }
+  },
+  "ac4RosterS1After": {
+    "registrationCount": 1,
+    "capacity": 20,
+    "attendedCount": 0,
+    "attendedRegisteredCount": 0,
+    "walkinCount": 0,
+    "noShowCount": 1
+  }
+}
